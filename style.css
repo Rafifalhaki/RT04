@@ -102,17 +102,13 @@ h1, h2, h3, h4, .font-heading {
   border-color: #C7D0C8;
 }
 
-/* Editorial Hero Subtle Grid Backdrop */
+/* Editorial Hero Clean Plain Surface */
 .hero-civic-bg {
   background-color: var(--surface-white);
-  background-image:
-    linear-gradient(to right, rgba(226, 230, 225, 0.35) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(226, 230, 225, 0.35) 1px, transparent 1px);
-  background-size: 48px 48px;
 }
 
 .hero-civic-fade {
-  background: radial-gradient(ellipse at 25% 30%, rgba(255, 255, 255, 0.65) 0%, #FFFFFF 75%);
+  background: transparent;
 }
 
 /* Civic Primary & Secondary Buttons (Min 44px touch target) */
@@ -227,7 +223,7 @@ h1, h2, h3, h4, .font-heading {
 }
 
 .civic-input::placeholder {
-  color: #828D86;
+  color: #647069;
 }
 
 .civic-input:focus {
@@ -256,7 +252,7 @@ h1, h2, h3, h4, .font-heading {
   padding: 1.5rem;
   transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   border: 1px solid var(--border-hairline);
-  box-shadow: 0 20px 44px -12px rgba(24, 29, 26, 0.18);
+  box-shadow: 0 8px 20px -6px rgba(24, 29, 26, 0.12);
 }
 
 .modal-backdrop.active .modal-content {
