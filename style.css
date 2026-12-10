@@ -1,221 +1,231 @@
 /* ==============================================================================
-   PORTAL WARGA RT 04 - ULTRA MODERN CIVIC DESIGN SYSTEM
-   Fresh, humanis, berdimensi, elegan, responsif & ramah warga
+   PORTAL WARTA PELAYANAN RT 04 / RW 17 - EDITORIAL CIVIC DESIGN SYSTEM
+   Warm Alabaster, Crisp Hairline Surfaces, Deep Forest & Terracotta Accents
    ============================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
 :root {
-  --primary-emerald: #047857;       /* Emerald 700 - Contrast 4.85:1 vs #fff */
-  --primary-emerald-hover: #065f46; /* Emerald 800 */
-  --primary-teal: #0f766e;          /* Teal 700 - Contrast 4.82:1 vs #fff */
-  --accent-amber: #b45309;          /* Amber 700 */
-  --accent-rose: #be123c;           /* Rose 700 - Contrast 6.2:1 vs #fff */
-  --accent-sky: #0369a1;            /* Sky 700 */
-  --bg-main: #f8fafc;
-  --card-bg: #ffffff;
-  --card-border: rgba(226, 232, 240, 0.9);
-  --card-border-hover: rgba(4, 120, 87, 0.35);
-  --text-main: #0f172a;
-  --text-muted: #475569;
+  --bg-alabaster: #F8F9F7;
+  --surface-white: #FFFFFF;
+  --border-hairline: #E2E6E1;
+  --border-input: #CBD2CD;
+  --brand-forest: #14452F;
+  --brand-forest-hover: #0E3322;
+  --brand-forest-soft: #EEF4F0;
+  --accent-terracotta: #D96B27;
+  --accent-terracotta-hover: #B8561B;
+  --accent-terracotta-soft: #FDF3EC;
+  --accent-terracotta-text: #9C430E;
+  --text-charcoal: #181D1A;
+  --text-slate: #525C56;
 }
 
 html {
   scroll-behavior: smooth;
-  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-tap-highlight-color: transparent;
+  background-color: var(--bg-alabaster);
+  color: var(--text-charcoal);
 }
 
 body {
-  background-color: var(--bg-main);
-  color: var(--text-main);
-  line-height: 1.6;
+  background-color: var(--bg-alabaster);
+  color: var(--text-charcoal);
+  line-height: 1.65;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-.font-mono-num {
+h1, h2, h3, h4, .font-heading {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-num,
+.font-mono {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   font-feature-settings: "tnum" 1, "cv01" 1;
 }
 
 /* Custom Selection */
 ::selection {
-  background-color: #047857;
-  color: #ffffff;
+  background-color: var(--brand-forest);
+  color: #FFFFFF;
 }
 
-/* Custom Scrollbar - Modern Slim */
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #EFF2EE;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #C4CCC5;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #9BA69E;
 }
 
-/* Hero Modern Background with Ambient Mesh Gradients */
-.hero-fresh-bg {
-  background-color: #ffffff;
-  background-image: 
-    radial-gradient(at 10% 15%, rgba(16, 185, 129, 0.08) 0px, transparent 55%),
-    radial-gradient(at 90% 20%, rgba(13, 148, 136, 0.08) 0px, transparent 55%),
-    radial-gradient(at 50% 90%, rgba(2, 132, 199, 0.05) 0px, transparent 60%);
-}
-
-/* Ambient Glow Orbs for Modern Depth */
-.ambient-glow-emerald {
-  position: absolute;
-  width: 480px;
-  height: 480px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, rgba(16, 185, 129, 0) 70%);
-  filter: blur(48px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.ambient-glow-teal {
-  position: absolute;
-  width: 420px;
-  height: 420px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(13, 148, 136, 0.10) 0%, rgba(13, 148, 136, 0) 70%);
-  filter: blur(48px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Kartu Modern Berdimensi Halus (Soft Multi-layered Shadows & Borders) */
+/* Crisp Civic Card (1px Hairline Border, No Heavy Drop Shadows) */
 .civic-card {
-  background: #ffffff;
-  border: 1px solid var(--card-border);
-  border-radius: 22px;
-  padding: 1.5rem;
-  box-shadow: 
-    0 1px 2px 0 rgba(15, 23, 42, 0.03),
-    0 4px 16px -2px rgba(15, 23, 42, 0.03);
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), 
-              box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), 
-              border-color 0.22s ease;
-  position: relative;
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-hairline);
+  border-radius: 14px;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
 }
 
 .civic-card:hover {
-  border-color: var(--card-border-hover);
-  box-shadow: 
-    0 16px 32px -8px rgba(15, 23, 42, 0.08), 
-    0 6px 12px -4px rgba(4, 120, 87, 0.06);
-  transform: translateY(-3px);
+  border-color: #C7D0C8;
 }
 
-/* Glassmorphism Panel */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
+/* Editorial Hero Subtle Grid Backdrop */
+.hero-civic-bg {
+  background-color: var(--surface-white);
+  background-image:
+    linear-gradient(to right, rgba(226, 230, 225, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 230, 225, 0.35) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-/* Icon Squircles with Soft Shadows */
-.squircle-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 16px;
-  transition: transform 0.2s ease;
+.hero-civic-fade {
+  background: radial-gradient(ellipse at 25% 30%, rgba(255, 255, 255, 0.65) 0%, #FFFFFF 75%);
 }
 
-.civic-card:hover .squircle-icon {
-  transform: scale(1.05);
-}
-
-/* Tombol Fresh Modern - Contrast AA Compliant (>= 4.5:1) */
-.btn-fresh-primary {
-  background: linear-gradient(135deg, #047857 0%, #0f766e 100%);
-  color: #ffffff;
+/* Civic Primary & Secondary Buttons (Min 44px touch target) */
+.btn-civic-primary {
+  background-color: var(--brand-forest);
+  color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-weight: 700;
-  padding: 0.75rem 1.25rem;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 14px -2px rgba(4, 120, 87, 0.35);
+  min-height: 44px;
+  padding: 0.6875rem 1.375rem;
+  border-radius: 10px;
+  border: 1px solid var(--brand-forest);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
   cursor: pointer;
 }
 
-.btn-fresh-primary:hover {
-  background: linear-gradient(135deg, #065f46 0%, #115e59 100%);
-  box-shadow: 0 8px 20px -2px rgba(4, 120, 87, 0.45);
-  transform: translateY(-2px);
-  color: #ffffff;
+.btn-civic-primary:hover {
+  background-color: var(--brand-forest-hover);
+  border-color: var(--brand-forest-hover);
+  color: #FFFFFF;
 }
 
-.btn-fresh-primary:active {
-  transform: translateY(0);
-  box-shadow: 0 2px 8px -1px rgba(4, 120, 87, 0.3);
+.btn-civic-primary:active {
+  transform: translateY(1px);
 }
 
-.btn-fresh-secondary {
-  background-color: #ffffff;
-  color: #0f172a;
-  border: 1px solid #cbd5e1;
-  font-weight: 700;
-  padding: 0.75rem 1.25rem;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+.btn-civic-secondary {
+  background-color: #FFFFFF;
+  color: var(--text-charcoal);
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0.6875rem 1.25rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-input);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
   cursor: pointer;
 }
 
-.btn-fresh-secondary:hover {
-  background-color: #f0fdf4;
-  border-color: #86efac;
-  color: #065f46;
-  box-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.08);
-  transform: translateY(-2px);
+.btn-civic-secondary:hover {
+  background-color: var(--bg-alabaster);
+  border-color: var(--brand-forest);
+  color: var(--brand-forest);
 }
 
-.btn-fresh-secondary:active {
-  transform: translateY(0);
+.btn-civic-urgent {
+  background-color: var(--accent-terracotta);
+  color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 0.6875rem 1.25rem;
+  border-radius: 10px;
+  border: 1px solid var(--accent-terracotta);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+  cursor: pointer;
 }
 
-/* Modern Segmented Control / Filter Pills */
-.segmented-control {
-  background: #f1f5f9;
-  padding: 4px;
-  border-radius: 16px;
-  border: 1px solid #e2e8f0;
+.btn-civic-urgent:hover {
+  background-color: var(--accent-terracotta-hover);
+  border-color: var(--accent-terracotta-hover);
+  color: #FFFFFF;
 }
 
+/* Segmented Tabs for Pengurus RT */
+.pengurus-tab-btn {
+  min-height: 44px;
+  transition: all 0.16s ease;
+  cursor: pointer;
+}
+
+.pengurus-tab-btn.active {
+  background-color: var(--brand-forest);
+  color: #FFFFFF;
+  border-color: var(--brand-forest);
+}
+
+/* Filter Tag Pills */
 .filter-btn {
-  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  min-height: 40px;
+  transition: all 0.16s ease;
   cursor: pointer;
 }
 
 .filter-btn.active {
-  background-color: #047857 !important;
-  color: #ffffff !important;
-  box-shadow: 0 3px 10px -1px rgba(4, 120, 87, 0.4);
+  background-color: var(--brand-forest) !important;
+  color: #FFFFFF !important;
+  border-color: var(--brand-forest) !important;
 }
 
-/* Modal Simple, Smooth & Responsive */
+/* Form Input System */
+.civic-input {
+  width: 100%;
+  min-height: 44px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-input);
+  border-radius: 10px;
+  color: var(--text-charcoal);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.civic-input::placeholder {
+  color: #828D86;
+}
+
+.civic-input:focus {
+  outline: none;
+  border-color: var(--brand-forest);
+  box-shadow: 0 0 0 3px rgba(20, 69, 47, 0.12);
+}
+
+/* Modal Backdrop & Dialog */
 .modal-backdrop {
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.22s ease, visibility 0.22s ease;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 .modal-backdrop.active {
@@ -224,12 +234,11 @@ body {
 }
 
 .modal-content {
-  transform: scale(0.95);
-  border-radius: 26px;
-  padding: 1.5rem;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+  transform: scale(0.97);
+  border-radius: 16px;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 20px 44px -12px rgba(24, 29, 26, 0.18);
 }
 
 .modal-backdrop.active .modal-content {
@@ -240,7 +249,7 @@ body {
 .accordion-content {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: max-height 0.28s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .accordion-content.expanded {
@@ -248,30 +257,31 @@ body {
 }
 
 .accordion-chevron {
-  transition: transform 0.22s ease;
+  transition: transform 0.2s ease;
 }
 
 .accordion-chevron.rotated {
   transform: rotate(180deg);
 }
 
-/* Focus styles for clean accessibility */
-input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible {
-  outline: none;
-  ring: 3px;
+/* Focus accessibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--brand-forest);
+  outline-offset: 2px;
 }
 
-/* Cetak / Print Styles */
+/* Print Styles */
 @media print {
   header, footer, #admin-toolbar, .no-print {
     display: none !important;
   }
   body {
-    background: #fff;
-    color: #000;
+    background: #FFFFFF;
+    color: #000000;
   }
   .civic-card {
-    border: 1px solid #000 !important;
+    border: 1px solid #000000 !important;
     box-shadow: none !important;
   }
 }

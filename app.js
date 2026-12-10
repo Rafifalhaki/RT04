@@ -40,6 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   let currentData = loadData();
+  let activePengurusTab = 'inti';
 
   const saveData = (newData) => {
     currentData = newData;
@@ -117,9 +118,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!container) return;
 
     const toast = document.createElement('div');
-    const bgColor = type === 'success' ? 'bg-slate-900 border-emerald-600' : type === 'danger' ? 'bg-rose-950 border-rose-600' : 'bg-slate-900 border-slate-700';
+    const bgColor = type === 'success' ? 'bg-[#14452F] border-[#0E3322]' : type === 'danger' ? 'bg-[#9C430E] border-[#7C340A]' : 'bg-[#181D1A] border-[#2F3933]';
 
-    toast.className = `flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-white text-xs font-semibold shadow-lg border ${bgColor} transition-all duration-200 transform translate-y-1 opacity-0 pointer-events-auto max-w-sm`;
+    toast.className = `flex items-center gap-2.5 px-4 py-3 rounded-lg text-white text-xs font-semibold shadow-lg border ${bgColor} transition-all duration-200 transform translate-y-1 opacity-0 pointer-events-auto max-w-sm`;
     toast.innerHTML = `
       <i data-lucide="${type === 'success' ? 'check' : type === 'danger' ? 'alert-circle' : 'info'}" class="w-4 h-4 shrink-0 text-white"></i>
       <span class="flex-1 leading-snug">${message}</span>
@@ -180,10 +181,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const heroPill = document.getElementById('hero-pill');
 
     if (heroTitle) {
-      heroTitle.innerHTML = `Portal Warta & <span class="text-emerald-700">Pelayanan Warga ${info.namaRT}</span>`;
+      heroTitle.innerHTML = `Portal Warta & <span class="text-[#14452F]">Pelayanan Warga ${info.namaRT}</span>`;
     }
     if (heroDesc) heroDesc.textContent = info.deskripsi;
-    if (heroPill) heroPill.textContent = `Portal Warta Pelayanan ${info.namaRT} / ${info.namaRW} • ${info.perumahan || 'Pondok Tirta Mandala'}`;
+    if (heroPill) {
+      const perumLabel = (info.perumahan || 'PONDOK TIRTA MANDALA').replace(/^Perumahan\s+/i, '').toUpperCase();
+      heroPill.textContent = `PORTAL RESMI WARGA • ${perumLabel}`;
+    }
 
     const statKK = document.getElementById('stat-kk');
     const statWarga = document.getElementById('stat-warga');
@@ -204,6 +208,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const footerDesc = document.getElementById('footer-rt-desc');
     const footerAlamat = document.getElementById('footer-alamat');
     const footerJam = document.getElementById('footer-jam');
+    const footerJamOnline = document.getElementById('footer-jam-online');
     const footerEmail = document.getElementById('footer-email');
     const footerCopy = document.getElementById('footer-copy-name');
     const footerWaBtn = document.getElementById('footer-wa-btn');
@@ -213,7 +218,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (footerSub) footerSub.textContent = `${info.perumahan || 'Pondok Tirta Mandala'}, Kel. ${info.kelurahan}, Kec. ${info.kecamatan}, ${info.kota}`;
     if (footerDesc) footerDesc.textContent = info.deskripsi;
     if (footerAlamat) footerAlamat.textContent = info.alamatSekretariat;
-    if (footerJam) footerJam.textContent = info.jamPelayanan;
+    if (footerJam) footerJam.textContent = info.jamPelayanan || '18.30 – 21.00 WIB';
+    if (footerJamOnline && info.jamPelayananOnline) footerJamOnline.textContent = info.jamPelayananOnline;
     if (footerEmail) footerEmail.textContent = info.email;
     if (footerCopy) footerCopy.textContent = `${info.namaRT} / ${info.namaRW} ${info.perumahan || 'Pondok Tirta Mandala'}`;
     if (footerWaBtn && info.linkGrupWargaWA) footerWaBtn.href = info.linkGrupWargaWA;
@@ -226,7 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const heroWaBtn = document.getElementById('hero-wa-btn');
 
     if (heroKetua) heroKetua.textContent = ketua.nama;
-    if (heroSekretariat) heroSekretariat.textContent = info.alamatSekretariat || 'Balai Warga Blok B';
+    if (heroSekretariat) heroSekretariat.textContent = info.lokasiBalai || 'Balai Warga Blok B';
     if (heroJam) heroJam.textContent = info.jamPelayanan || '18.30 – 21.00 WIB';
     if (heroWaBtn && ketua.whatsapp) {
       const waText = encodeURIComponent(`Halo Bpk. ${ketua.nama} (Ketua RT 04), perkenalkan saya warga Pondok Tirta Mandala.`);
@@ -250,11 +256,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const misiListEl = document.getElementById('profil-misi-list');
     if (misiListEl) {
       misiListEl.innerHTML = visiMisi.misi.map((m, idx) => `
-        <li class="flex items-start gap-2.5">
-          <span class="w-5 h-5 rounded bg-slate-100 text-slate-800 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5 border border-slate-200">
-            ${idx + 1}
-          </span>
-          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${m}</p>
+        <li class="py-3 first:pt-0 last:pb-0 flex items-start gap-3">
+          <span class="font-mono text-xs font-bold text-[#14452F] shrink-0 mt-0.5">0${idx + 1}.</span>
+          <p class="text-sm text-[#525C56] leading-relaxed">${m}</p>
         </li>
       `).join('');
     }
@@ -400,6 +404,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (tipe === 'penasehat') {
+          activePengurusTab = 'penasehat';
           if (isEditing && currentData.penasehat[idx]) {
             currentData.penasehat[idx].nama = nama;
             currentData.penasehat[idx].jabatan = jabatan;
@@ -408,6 +413,7 @@ document.addEventListener('DOMContentLoaded', () => {
             currentData.penasehat.push({ nama, jabatan });
           }
         } else if (tipe === 'pengurusInti') {
+          activePengurusTab = 'inti';
           if (isEditing && currentData.pengurusInti[idx]) {
             currentData.pengurusInti[idx].nama = nama;
             currentData.pengurusInti[idx].jabatan = jabatan;
@@ -424,6 +430,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
           }
         } else if (tipe === 'seksiKerja') {
+          activePengurusTab = 'seksi';
           const subBidang = (inputSubbidang ? inputSubbidang.value : '')
             .split('\n')
             .map(s => s.trim().replace(/^[-*•]\s*/, ''))
@@ -492,23 +499,18 @@ document.addEventListener('DOMContentLoaded', () => {
       };
     }
 
-    // 1. Dewan Penasehat
+    // 1. Dewan Penasehat (Clean single-layer hairline card)
     const penasehatGrid = document.getElementById('penasehat-grid');
     if (penasehatGrid && penasehat) {
       penasehatGrid.innerHTML = penasehat.map((p, idx) => `
-        <div class="civic-card p-4.5 bg-gradient-to-r from-indigo-50/70 via-white to-slate-50 border border-indigo-100 rounded-2xl flex items-center justify-between gap-3 shadow-2xs hover:border-indigo-300 transition-all">
-          <div class="flex items-center gap-3.5">
-            <div class="squircle-icon w-10 h-10 bg-indigo-100 text-indigo-700 font-bold text-xs shrink-0 shadow-2xs">
-              <i data-lucide="shield" class="w-5 h-5 text-indigo-700"></i>
-            </div>
-            <div>
-              <div class="text-[10px] uppercase font-bold text-indigo-700 tracking-wider">${p.jabatan}</div>
-              <div class="text-xs sm:text-sm font-extrabold text-slate-900">${p.nama}</div>
-            </div>
+        <div class="civic-card p-5 flex items-center justify-between gap-3">
+          <div>
+            <div class="font-mono text-[10px] uppercase font-bold text-[#14452F] tracking-wider mb-1">${p.jabatan}</div>
+            <div class="font-heading text-base font-bold text-[#181D1A]">${p.nama}</div>
           </div>
           ${isAuth ? `
-            <button type="button" class="btn-edit-penasehat p-1.5 rounded-lg hover:bg-indigo-100 text-slate-700 transition-colors cursor-pointer shrink-0" data-idx="${idx}" title="Ubah Nama/Jabatan">
-              <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+            <button type="button" class="btn-edit-penasehat min-w-[40px] min-h-[40px] rounded-lg border border-[#E2E6E1] hover:bg-[#F8F9F7] text-[#181D1A] flex items-center justify-center transition-colors cursor-pointer shrink-0" data-idx="${idx}" title="Ubah Nama/Jabatan">
+              <i data-lucide="edit-3" class="w-4 h-4"></i>
             </button>
           ` : ''}
         </div>
@@ -524,38 +526,35 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // 2. Pengurus Inti
+    // 2. Pengurus Inti (Flat editorial card without nested inner cards)
     const pengurusGrid = document.getElementById('pengurus-grid');
     if (pengurusGrid && pengurusInti) {
       pengurusGrid.innerHTML = pengurusInti.map((p, idx) => {
         const waText = encodeURIComponent(`Halo ${p.nama} (${p.jabatan}), perkenalkan saya warga RT 04.`);
         return `
-          <div class="civic-card p-6 flex flex-col justify-between border border-slate-200/90 hover:border-emerald-300 shadow-xs hover:shadow-md transition-all">
+          <div class="civic-card p-6 flex flex-col justify-between">
             <div>
-              <div class="flex items-start justify-between gap-3 mb-3.5">
-                <span class="text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-700 text-white shadow-2xs">
+              <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-[#E2E6E1]">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-[#EEF4F0] text-[#14452F]">
                   ${p.jabatan}
                 </span>
-                <div class="flex items-center gap-1.5">
-                  <span class="text-[10px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">Inti RT</span>
-                  ${isAuth ? `
-                    <button type="button" class="btn-edit-inti inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold border border-slate-200 transition-colors cursor-pointer" data-idx="${idx}" title="Ubah Nama/Nomor HP">
-                      <i data-lucide="edit-3" class="w-3 h-3"></i> Edit
-                    </button>
-                  ` : ''}
-                </div>
+                ${isAuth ? `
+                  <button type="button" class="btn-edit-inti inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#F8F9F7] hover:bg-[#EFF2EE] text-[#181D1A] text-[11px] font-semibold border border-[#E2E6E1] transition-colors cursor-pointer" data-idx="${idx}" title="Ubah Nama/Nomor HP">
+                    <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Edit
+                  </button>
+                ` : ''}
               </div>
-              <h4 class="font-extrabold text-slate-900 text-base mb-1">${p.nama}</h4>
-              <div class="text-xs font-mono text-emerald-700 mb-3.5 flex items-center gap-1.5 font-medium">
-                <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-600"></i> +${p.whatsapp}
+              <h4 class="font-heading font-bold text-[#181D1A] text-lg mb-1">${p.nama}</h4>
+              <div class="text-xs font-mono text-[#14452F] mb-3.5 flex items-center gap-1.5 font-semibold">
+                <i data-lucide="phone" class="w-3.5 h-3.5"></i> +${p.whatsapp}
               </div>
-              <p class="text-xs text-slate-600 mb-5 leading-relaxed bg-slate-50/90 p-3.5 rounded-xl border border-slate-100">
+              <p class="text-sm text-[#525C56] mb-6 leading-relaxed">
                 ${p.tugas}
               </p>
             </div>
             
-            <a href="https://wa.me/${p.whatsapp}?text=${waText}" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 bg-emerald-50 hover:bg-emerald-700 text-emerald-800 hover:text-white rounded-xl text-xs font-bold border border-emerald-200 hover:border-emerald-700 transition-all shadow-2xs">
-              <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Hubungi via WhatsApp
+            <a href="https://wa.me/${p.whatsapp}?text=${waText}" target="_blank" rel="noopener" class="btn-civic-secondary w-full text-xs">
+              <i data-lucide="message-square" class="w-4 h-4 text-[#14452F]"></i> Hubungi via WhatsApp
             </a>
           </div>
         `;
@@ -571,68 +570,67 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // 3. Seksi-Seksi Kerja & Humas Blok
+    // 3. Seksi-Seksi Kerja & Humas Blok (Single-layer hairline card with clean inline lists)
     const seksiGrid = document.getElementById('seksi-grid');
     if (seksiGrid && seksiKerja) {
       seksiGrid.innerHTML = seksiKerja.map((s, idx) => {
         const hasBlok = s.perwakilanBlok && s.perwakilanBlok.length > 0;
         const waText = encodeURIComponent(`Halo ${s.koordinator} (${s.namaSeksi}), perkenalkan saya warga RT 04.`);
         return `
-          <div class="civic-card p-6 flex flex-col justify-between border border-slate-200/90 hover:border-teal-300 shadow-xs hover:shadow-md transition-all">
+          <div class="civic-card p-6 flex flex-col justify-between">
             <div>
-              <div class="flex items-start justify-between gap-2 mb-3">
-                <span class="text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
-                  ${s.namaSeksi}
-                </span>
-                <div class="flex items-center gap-1.5">
-                  <span class="text-xs font-extrabold text-slate-900">${s.koordinator}</span>
-                  ${isAuth ? `
-                    <button type="button" class="btn-edit-seksi inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold border border-slate-200 transition-colors cursor-pointer" data-idx="${idx}" title="Ubah Koordinator/Nomor/Bidang">
-                      <i data-lucide="edit-3" class="w-3 h-3"></i> Edit
-                    </button>
-                  ` : ''}
+              <div class="flex items-start justify-between gap-2 pb-4 mb-4 border-b border-[#E2E6E1]">
+                <div>
+                  <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#14452F] block mb-1">
+                    ${s.namaSeksi}
+                  </span>
+                  <h4 class="font-heading text-base sm:text-lg font-bold text-[#181D1A]">${s.koordinator}</h4>
+                  <div class="text-xs font-mono text-[#525C56] mt-1 flex items-center gap-1.5">
+                    <i data-lucide="phone" class="w-3.5 h-3.5 text-[#14452F]"></i> +${s.whatsapp}
+                  </div>
                 </div>
-              </div>
-
-              <div class="text-xs font-mono text-teal-700 mb-3 flex items-center gap-1.5 font-medium">
-                <i data-lucide="phone" class="w-3.5 h-3.5 text-teal-600"></i> +${s.whatsapp}
+                ${isAuth ? `
+                  <button type="button" class="btn-edit-seksi inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#F8F9F7] hover:bg-[#EFF2EE] text-[#181D1A] text-[11px] font-semibold border border-[#E2E6E1] transition-colors cursor-pointer shrink-0" data-idx="${idx}" title="Ubah Koordinator/Nomor/Bidang">
+                    <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Edit
+                  </button>
+                ` : ''}
               </div>
               
-              <p class="text-xs text-slate-600 mb-4 leading-relaxed">${s.keterangan}</p>
+              <p class="text-sm text-[#525C56] mb-4 leading-relaxed">${s.keterangan}</p>
               
-              <div class="mb-4 bg-slate-50/90 p-3 rounded-xl border border-slate-100">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-2">Ruang Lingkup Bidang:</span>
+              <div class="mb-5">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#525C56] block mb-2">Ruang Lingkup:</span>
                 <div class="flex flex-wrap gap-1.5">
                   ${s.subBidang.map(sub => `
-                    <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-medium text-slate-700 flex items-center gap-1 shadow-2xs">
-                      <span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span> ${sub}
+                    <span class="px-2.5 py-1 rounded-md bg-[#F8F9F7] border border-[#E2E6E1] text-xs font-medium text-[#181D1A]">
+                      ${sub}
                     </span>
                   `).join('')}
                 </div>
               </div>
 
               ${hasBlok ? `
-                <div class="mb-4 bg-emerald-50/50 p-3.5 rounded-xl border border-emerald-100">
-                  <div class="flex items-center justify-between mb-2">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800">
-                      Koordinator Humas Wilayah Blok:
+                <div class="pt-4 mb-5 border-t border-[#E2E6E1]">
+                  <div class="flex items-center justify-between mb-2.5">
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#14452F]">
+                      Koordinator Humas Wilayah Blok
                     </span>
-                    <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">${s.perwakilanBlok.length} Blok</span>
+                    <span class="font-mono text-[10px] font-semibold text-[#525C56]">${s.perwakilanBlok.length} Blok</span>
                   </div>
-                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  <dl class="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2 text-xs">
                     ${s.perwakilanBlok.map(b => `
-                      <div class="bg-white p-2 rounded-lg border border-emerald-100 text-xs shadow-2xs">
-                        <span class="font-extrabold text-emerald-900 block text-[11px]">${b.blok}</span>
-                        <span class="text-slate-600 truncate block text-[11px] font-medium">${b.nama}</span>
+                      <div class="flex items-baseline justify-between gap-1 border-b border-[#E2E6E1] pb-1">
+                        <dt class="font-semibold text-[#181D1A]">${b.blok}</dt>
+                        <dd class="text-[#525C56] truncate">${b.nama}</dd>
                       </div>
                     `).join('')}
-                  </div>
+                  </dl>
                 </div>
               ` : ''}
             </div>
 
-            <a href="https://wa.me/${s.whatsapp}?text=${waText}" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 bg-white hover:bg-teal-700 text-slate-700 hover:text-white rounded-xl text-xs font-bold border border-slate-200 hover:border-teal-700 transition-all shadow-2xs">
-              <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Hubungi Koordinator
+            <a href="https://wa.me/${s.whatsapp}?text=${waText}" target="_blank" rel="noopener" class="btn-civic-secondary w-full text-xs">
+              <i data-lucide="message-square" class="w-4 h-4 text-[#14452F]"></i> Hubungi Koordinator
             </a>
           </div>
         `;
@@ -648,6 +646,32 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
+    // Tab switching logic for Pengurus RT
+    const pengurusTabBtns = document.querySelectorAll('[data-pengurus-tab]');
+    const tabPanels = {
+      inti: document.getElementById('panel-pengurus-inti'),
+      seksi: document.getElementById('panel-pengurus-seksi'),
+      penasehat: document.getElementById('panel-pengurus-penasehat')
+    };
+
+    const setActivePengurusTab = (tabName) => {
+      activePengurusTab = tabName;
+      pengurusTabBtns.forEach(btn => {
+        const isCurrent = btn.getAttribute('data-pengurus-tab') === tabName;
+        btn.classList.toggle('active', isCurrent);
+        btn.classList.toggle('text-[#525C56]', !isCurrent);
+        btn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+      });
+      Object.entries(tabPanels).forEach(([key, panel]) => {
+        if (panel) panel.classList.toggle('hidden', key !== tabName);
+      });
+    };
+
+    pengurusTabBtns.forEach(btn => {
+      btn.onclick = () => setActivePengurusTab(btn.getAttribute('data-pengurus-tab'));
+    });
+
+    setActivePengurusTab(activePengurusTab);
     refreshIcons();
   };
 
@@ -841,49 +865,56 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!grid) return;
 
       grid.innerHTML = filtered.map(item => {
-        let badgeColor = 'bg-slate-100 text-slate-800 border-slate-200';
-        if (item.kategori.includes('Kebersihan')) badgeColor = 'bg-emerald-50 text-emerald-800 border-emerald-200';
-        else if (item.kategori.includes('Kesehatan')) badgeColor = 'bg-teal-50 text-teal-800 border-teal-200';
-        else if (item.kategori.includes('Keamanan')) badgeColor = 'bg-amber-50 text-amber-800 border-amber-200';
-        else if (item.kategori.includes('Administrasi')) badgeColor = 'bg-sky-50 text-sky-800 border-sky-200';
+        const isPenting = (item.prioritas || '').toLowerCase() === 'penting';
+        const urgencyBorder = isPenting ? 'border-l-4 border-l-[#D96B27]' : '';
+        const catStyle = isPenting
+          ? 'bg-[#FDF3EC] text-[#9C430E] border border-[#F2CBB2]'
+          : 'bg-[#EEF4F0] text-[#14452F] border border-[#C8DCD0]';
 
         return `
-        <div class="civic-card p-6 flex flex-col justify-between group cursor-pointer border border-slate-200/90 hover:border-emerald-300 shadow-xs hover:shadow-md transition-all" data-id="${item.id}">
+        <article class="civic-card ${urgencyBorder} p-6 flex flex-col justify-between group cursor-pointer" data-id="${item.id}">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3.5">
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${badgeColor}">
-                ${item.kategori}
-              </span>
-              <span class="text-[10px] font-mono text-slate-500 flex items-center gap-1.5 font-medium bg-slate-50 px-2 py-0.5 rounded-md border border-slate-100">
-                <i data-lucide="calendar" class="w-3 h-3 text-slate-400"></i> ${item.tanggal}
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded ${catStyle}">
+                  ${item.kategori}
+                </span>
+                ${isPenting ? `
+                  <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded bg-[#D96B27] text-white">
+                    Penting
+                  </span>
+                ` : ''}
+              </div>
+              <span class="font-mono text-[11px] text-[#525C56] font-medium shrink-0">
+                ${item.tanggal}
               </span>
             </div>
             
-            <h3 class="font-extrabold text-slate-900 text-sm leading-snug mb-2 group-hover:text-emerald-700 transition-colors">
+            <h3 class="font-heading font-bold text-[#181D1A] text-base sm:text-lg leading-snug mb-2.5 group-hover:text-[#14452F] transition-colors">
               ${item.judul}
             </h3>
             
-            <p class="text-xs text-slate-600 line-clamp-3 leading-relaxed mb-4">
+            <p class="text-sm text-[#525C56] line-clamp-3 leading-relaxed mb-5">
               ${item.ringkasan}
             </p>
           </div>
 
-          <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span class="font-bold text-emerald-700 group-hover:text-emerald-800 inline-flex items-center gap-1.5 transition-colors">
-              Baca Warta <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform"></i>
+          <div class="pt-4 border-t border-[#E2E6E1] flex items-center justify-between text-xs">
+            <span class="font-semibold text-[#14452F] inline-flex items-center gap-1.5">
+              Baca Pengumuman <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform"></i>
             </span>
             ${isAuth ? `
               <div class="flex items-center gap-1">
-                <button type="button" data-edit-peng="${item.id}" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-700" title="Edit">
+                <button type="button" data-edit-peng="${item.id}" class="p-2 rounded-lg hover:bg-[#F8F9F7] text-[#181D1A]" title="Edit">
                   <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
                 </button>
-                <button type="button" data-delete-peng="${item.id}" class="p-1.5 rounded-lg hover:bg-rose-50 text-rose-600" title="Hapus">
+                <button type="button" data-delete-peng="${item.id}" class="p-2 rounded-lg hover:bg-[#FDF3EC] text-[#9C430E]" title="Hapus">
                   <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                 </button>
               </div>
             ` : ''}
           </div>
-        </div>
+        </article>
       `;
       }).join('');
 
@@ -918,11 +949,11 @@ document.addEventListener('DOMContentLoaded', () => {
     filterBtns.forEach(btn => {
       btn.onclick = () => {
         filterBtns.forEach(b => {
-          b.classList.remove('active', 'bg-emerald-600', 'text-white', 'font-bold');
-          b.classList.add('bg-slate-100', 'text-slate-700');
+          b.classList.remove('active', 'bg-[#14452F]', 'text-white', 'border-[#14452F]', 'font-semibold');
+          b.classList.add('bg-[#F8F9F7]', 'text-[#525C56]', 'border-[#E2E6E1]', 'font-medium');
         });
-        btn.classList.add('active', 'bg-emerald-600', 'text-white', 'font-bold');
-        btn.classList.remove('bg-slate-100', 'text-slate-700');
+        btn.classList.add('active', 'bg-[#14452F]', 'text-white', 'border-[#14452F]', 'font-semibold');
+        btn.classList.remove('bg-[#F8F9F7]', 'text-[#525C56]', 'border-[#E2E6E1]', 'font-medium');
 
         renderPengumuman(btn.getAttribute('data-cat'));
       };
@@ -938,32 +969,31 @@ document.addEventListener('DOMContentLoaded', () => {
     const { kontakDarurat } = currentData;
     const daruratGrid = document.getElementById('darurat-grid');
 
-    // Emergency Contacts Grid
+    // Emergency Contacts Grid (High-contrast scannable quick-dial directory)
     if (daruratGrid && kontakDarurat) {
       daruratGrid.innerHTML = kontakDarurat.map(k => {
         const hasWa = k.whatsapp && k.whatsapp.length > 0;
         return `
-          <div class="civic-card p-5.5 flex flex-col justify-between border-rose-100/90 hover:border-rose-300 shadow-xs hover:shadow-md transition-all">
+          <div class="civic-card border-t-2 border-t-[#D96B27] p-5 flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-3.5">
-                <span class="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded bg-[#FDF3EC] text-[#9C430E] border border-[#F2CBB2]">
                   ${k.kategori}
                 </span>
-                <div class="squircle-icon w-8 h-8 bg-rose-100 text-rose-700">
-                  <i data-lucide="phone-call" class="w-4 h-4"></i>
-                </div>
+                <i data-lucide="${k.icon || 'phone-call'}" class="w-4 h-4 text-[#D96B27]"></i>
               </div>
-              <h4 class="font-extrabold text-slate-900 text-sm mb-1">${k.nama}</h4>
-              <p class="text-[11px] text-slate-500 mb-4 leading-relaxed">${k.deskripsi}</p>
+              <h4 class="font-heading font-bold text-[#181D1A] text-sm sm:text-base leading-snug mb-1">${k.nama}</h4>
+              <div class="font-mono text-xl font-bold text-[#181D1A] tracking-tight my-2">${k.telepon}</div>
+              <p class="text-xs text-[#525C56] mb-5 leading-relaxed">${k.deskripsi}</p>
             </div>
 
-            <div class="pt-3 border-t border-slate-100 space-y-2">
-              <a href="tel:${k.telepon}" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 bg-rose-700 hover:bg-rose-800 text-white rounded-xl text-xs font-mono font-bold transition-all shadow-xs shadow-rose-700/20">
-                <i data-lucide="phone" class="w-3.5 h-3.5"></i> Hubungi: ${k.telepon}
+            <div class="pt-3.5 border-t border-[#E2E6E1] space-y-2">
+              <a href="tel:${k.telepon}" class="btn-civic-urgent w-full text-xs">
+                <i data-lucide="phone" class="w-4 h-4"></i> Telepon Sekarang
               </a>
               ${hasWa ? `
-                <a href="https://wa.me/${k.whatsapp}?text=${encodeURIComponent('Halo, kondisi darurat lingkungan RT 04 mohon bantuan.')}" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 rounded-xl text-xs font-semibold border border-emerald-200 transition-colors">
-                  <i data-lucide="message-square" class="w-3.5 h-3.5 text-emerald-600"></i> Chat WhatsApp
+                <a href="https://wa.me/${k.whatsapp}?text=${encodeURIComponent('Halo, kondisi darurat lingkungan RT 04 mohon bantuan.')}" target="_blank" rel="noopener" class="btn-civic-secondary w-full text-xs">
+                  <i data-lucide="message-square" class="w-4 h-4 text-[#14452F]"></i> Chat WhatsApp
                 </a>
               ` : ''}
             </div>
@@ -986,28 +1016,28 @@ document.addEventListener('DOMContentLoaded', () => {
       accordionContainer.innerHTML = layananSurat.map((surat, index) => {
         const isFirst = index === 0;
         return `
-          <div class="civic-card overflow-hidden border border-slate-200/90 hover:border-emerald-200">
-            <button type="button" class="accordion-toggle w-full px-5 py-4 flex items-center justify-between text-left hover:bg-emerald-50/40 transition-colors">
+          <div class="civic-card overflow-hidden">
+            <button type="button" class="accordion-toggle w-full min-h-[56px] px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#F8F9F7] transition-colors cursor-pointer">
               <div>
-                <h4 class="font-bold text-slate-900 text-xs sm:text-sm">${surat.judul}</h4>
-                <span class="text-[11px] text-emerald-700 font-semibold">${surat.prosesWaktu} • Biaya: ${surat.biaya}</span>
+                <h4 class="font-heading font-bold text-[#181D1A] text-sm">${surat.judul}</h4>
+                <span class="font-mono text-[11px] text-[#14452F] font-semibold mt-0.5 block">${surat.prosesWaktu} • ${surat.biaya}</span>
               </div>
-              <div class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center shrink-0">
-                <i data-lucide="chevron-down" class="accordion-chevron w-4 h-4 text-slate-500 shrink-0 ${isFirst ? 'rotated' : ''}"></i>
+              <div class="w-8 h-8 rounded-lg bg-[#F8F9F7] border border-[#E2E6E1] flex items-center justify-center shrink-0">
+                <i data-lucide="chevron-down" class="accordion-chevron w-4 h-4 text-[#525C56] shrink-0 ${isFirst ? 'rotated' : ''}"></i>
               </div>
             </button>
             
             <div class="accordion-content ${isFirst ? 'expanded' : ''}">
-              <div class="p-5 pt-0 border-t border-slate-100 text-xs text-slate-600 space-y-3 bg-gradient-to-b from-white to-slate-50/60">
-                <p class="text-slate-500 italic">${surat.keperluan}</p>
-                <div class="font-bold text-slate-800">Persyaratan berkas yang harus disiapkan:</div>
-                <ul class="space-y-1.5">
-                  ${surat.syarat.map(s => `<li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i><span>${s}</span></li>`).join('')}
+              <div class="p-5 border-t border-[#E2E6E1] text-xs sm:text-sm text-[#525C56] space-y-3 bg-[#F8F9F7]">
+                <p class="text-[#525C56]">Keperluan: ${surat.keperluan}</p>
+                <div class="font-heading font-bold text-xs uppercase tracking-wider text-[#181D1A]">Kelengkapan Berkas:</div>
+                <ul class="space-y-2">
+                  ${surat.syarat.map(s => `<li class="flex items-start gap-2.5"><i data-lucide="check-square" class="w-4 h-4 text-[#14452F] shrink-0 mt-0.5"></i><span class="text-[#181D1A]">${s}</span></li>`).join('')}
                 </ul>
-                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                  <span class="text-slate-500">Pelayanan Balai RT 04</span>
-                  <a href="https://wa.me/${info.noWhatsAppLaporan}?text=${encodeURIComponent(`Halo Pengurus RT, saya ingin mengajukan ${surat.judul}. Persyaratan sudah saya siapkan.`)}" target="_blank" rel="noopener" class="font-bold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1">
-                    Ajukan via WhatsApp <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                <div class="pt-3 border-t border-[#E2E6E1] flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span class="font-mono text-[11px] text-[#525C56]">Sekretariat Balai RT 04</span>
+                  <a href="https://wa.me/${info.noWhatsAppLaporan}?text=${encodeURIComponent(`Halo Pengurus RT, saya ingin mengajukan ${surat.judul}. Persyaratan sudah saya siapkan.`)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-semibold text-[#14452F] hover:underline py-1.5">
+                    Ajukan via WhatsApp <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                   </a>
                 </div>
               </div>

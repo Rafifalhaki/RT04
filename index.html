@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portal Warta & Pelayanan Warga RT 04 / RW 17 Pondok Tirta Mandala</title>
   <meta name="description" content="Pusat warta resmi dan pelayanan digital warga RT 04 / RW 17 Kelurahan Sukamaju, Cilodong, Kota Depok. Informasi pengurus, papan pengumuman warga, kontak darurat, dan layanan surat pengantar online.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23047857%22/><text y=%22.75em%22 x=%2250%25%22 font-size=%2255%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22>04</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%2314452F%22/><text y=%22.74em%22 x=%2250%25%22 font-size=%2252%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22>04</text></svg>">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -14,19 +14,22 @@
       theme: {
         extend: {
           colors: {
-            brand: {
-              50: '#f0fdf4',
-              100: '#dcfce7',
-              200: '#bbf7d0',
-              500: '#22c55e',
-              600: '#16a34a',
-              700: '#047857',
-              800: '#065f46',
-              900: '#064e3b'
+            civic: {
+              bg: '#F8F9F7',
+              surface: '#FFFFFF',
+              border: '#E2E6E1',
+              input: '#CBD2CD',
+              forest: '#14452F',
+              forestHover: '#0E3322',
+              terracotta: '#D96B27',
+              terracottaHover: '#B8561B',
+              ink: '#181D1A',
+              slate: '#525C56'
             }
           },
           fontFamily: {
-            sans: ['"Outfit"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            heading: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace']
           }
         }
@@ -40,75 +43,70 @@
   <!-- Custom Styles (Relative Path) -->
   <link rel="stylesheet" href="./style.css">
 </head>
-<body class="bg-slate-50/70 text-slate-800 antialiased selection:bg-emerald-800 selection:text-white">
-
-  <!-- ACCENT TOP STRIP -->
-  <div class="h-1.5 w-full bg-gradient-to-r from-emerald-700 via-teal-700 to-emerald-800"></div>
+<body class="bg-[#F8F9F7] text-[#181D1A] antialiased selection:bg-[#14452F] selection:text-white">
 
   <!-- TOP BAR RESMI & KONTAK CEPAT -->
-  <div class="bg-slate-900 text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
+  <div class="bg-[#181D1A] text-[#D7DDD8] text-xs py-2.5 px-4 border-b border-[#2A322D]">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
-      <div class="flex items-center gap-2 font-medium tracking-wide">
-        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+      <div class="flex items-center gap-2 font-mono text-[11px] tracking-wide">
+        <span class="inline-block w-2 h-2 rounded-full bg-[#4ADE80]"></span>
         <span id="topbar-info">RT 04 / RW 17 • Perumahan Pondok Tirta Mandala • Sukamaju, Cilodong, Depok</span>
       </div>
-      <div class="flex items-center gap-4 text-xs">
-        <a href="#darurat" class="hover:text-emerald-300 flex items-center gap-1.5 transition-colors font-medium">
-          <i data-lucide="phone-call" class="w-3.5 h-3.5 text-rose-400"></i> Kontak Darurat
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs">
+        <a href="#darurat" class="hover:text-white flex items-center gap-1.5 transition-colors font-medium py-1">
+          <i data-lucide="phone-call" class="w-3.5 h-3.5 text-[#D96B27]"></i> Kontak Darurat
         </a>
-        <span class="text-slate-700">|</span>
-        <a id="topbar-wa-link" href="#" target="_blank" rel="noopener" class="hover:text-emerald-300 flex items-center gap-1.5 transition-colors">
-          <i data-lucide="message-square" class="w-3.5 h-3.5 text-emerald-400"></i> Grup WhatsApp Warga
+        <span class="text-[#3C4640]" aria-hidden="true">|</span>
+        <a id="topbar-wa-link" href="#" target="_blank" rel="noopener" class="hover:text-white flex items-center gap-1.5 transition-colors py-1">
+          <i data-lucide="message-square" class="w-3.5 h-3.5 text-[#6EE7B7]"></i> Grup WhatsApp Warga
         </a>
-        <span class="text-slate-700">|</span>
-        <button id="btn-open-login" type="button" class="inline-flex items-center gap-1 text-slate-300 hover:text-white font-medium transition-colors cursor-pointer">
-          <i data-lucide="lock" class="w-3 h-3 text-slate-400"></i> Login Pengurus
+        <span class="text-[#3C4640]" aria-hidden="true">|</span>
+        <button id="btn-open-login" type="button" class="inline-flex items-center gap-1.5 text-[#D7DDD8] hover:text-white font-medium transition-colors cursor-pointer py-1">
+          <i data-lucide="lock" class="w-3 h-3 text-[#9BA69E]"></i> Login Pengurus
         </button>
-        <div id="topbar-admin-pill" class="hidden items-center gap-1.5 bg-amber-400 text-slate-950 px-3 py-1 rounded-full font-bold text-[11px] shadow-xs">
+        <div id="topbar-admin-pill" class="hidden items-center gap-2 bg-[#D96B27] text-white px-3 py-1 rounded-md font-bold text-[11px]">
           <i data-lucide="shield-check" class="w-3 h-3"></i>
           <span>Mode Pengurus</span>
-          <button id="btn-topbar-logout" type="button" class="ml-1 text-slate-900 hover:text-rose-950 underline font-semibold" title="Keluar">Keluar</button>
+          <button id="btn-topbar-logout" type="button" class="ml-1 text-white/90 hover:text-white underline font-semibold cursor-pointer" title="Keluar">Keluar</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- MASTHEAD / HEADER RESMI RT -->
-  <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40 shadow-xs">
+  <header class="bg-white/95 backdrop-blur-md border-b border-[#E2E6E1] sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="flex items-center justify-between h-20">
         
         <!-- Identitas Lembaga RT -->
         <a href="#hero" class="flex items-center gap-3.5 group">
-          <div class="p-1 rounded-xl bg-emerald-700 shadow-xs">
-            <img src="./assets/images/logo-rt04.jpg" alt="Logo RT 04 RW 17" class="w-11 h-11 rounded-lg object-contain bg-white">
+          <div class="p-1 rounded-lg border border-[#E2E6E1] bg-white shrink-0">
+            <img src="./assets/images/logo-rt04.jpg" alt="Logo RT 04 RW 17" class="w-10 h-10 rounded-md object-contain">
           </div>
           <div>
-            <div class="flex items-center gap-2">
-              <span id="nav-rt-title" class="font-extrabold text-base sm:text-lg text-slate-900 tracking-tight leading-tight block group-hover:text-emerald-800 transition-colors">RUKUN TETANGGA 04 / RW 17</span>
-            </div>
-            <span id="nav-rt-sub" class="text-xs text-slate-500 font-medium leading-tight block mt-0.5">Pondok Tirta Mandala, Sukamaju, Cilodong, Depok</span>
+            <span id="nav-rt-title" class="font-heading font-extrabold text-base sm:text-lg text-[#181D1A] tracking-tight leading-tight block group-hover:text-[#14452F] transition-colors">RT 04 / RW 17</span>
+            <span id="nav-rt-sub" class="text-[11px] sm:text-xs text-[#525C56] font-medium leading-tight block mt-0.5">Pondok Tirta Mandala, Sukamaju, Cilodong, Depok</span>
           </div>
         </a>
 
         <!-- Menu Navigasi Utama -->
-        <nav class="hidden lg:flex items-center space-x-1 text-xs font-semibold text-slate-700">
-          <a href="#hero" class="px-3.5 py-2 rounded-xl hover:text-emerald-800 hover:bg-emerald-50 transition-all whitespace-nowrap">Beranda</a>
-          <a href="#profil" class="px-3.5 py-2 rounded-xl hover:text-emerald-800 hover:bg-emerald-50 transition-all whitespace-nowrap">Pengurus</a>
-          <a href="#pengumuman" class="px-3.5 py-2 rounded-xl hover:text-emerald-800 hover:bg-emerald-50 transition-all whitespace-nowrap">Warta & Agenda</a>
-          <a href="#darurat" class="px-3.5 py-2 rounded-xl text-rose-700 hover:text-rose-800 hover:bg-rose-50 transition-all whitespace-nowrap font-bold flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-rose-600"></span> Kontak Darurat
+        <nav class="hidden lg:flex items-center space-x-1 text-[13px] font-medium text-[#525C56]">
+          <a href="#hero" class="px-3.5 py-2.5 rounded-lg hover:text-[#14452F] hover:bg-[#F8F9F7] transition-colors whitespace-nowrap">Beranda</a>
+          <a href="#profil" class="px-3.5 py-2.5 rounded-lg hover:text-[#14452F] hover:bg-[#F8F9F7] transition-colors whitespace-nowrap">Pengurus</a>
+          <a href="#pengumuman" class="px-3.5 py-2.5 rounded-lg hover:text-[#14452F] hover:bg-[#F8F9F7] transition-colors whitespace-nowrap">Warta & Agenda</a>
+          <a href="#darurat" class="px-3.5 py-2.5 rounded-lg text-[#9C430E] hover:bg-[#FDF3EC] transition-colors whitespace-nowrap font-semibold flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#D96B27]"></span> Kontak Darurat
           </a>
-          <a href="#layanan" class="px-3.5 py-2 rounded-xl hover:text-emerald-800 hover:bg-emerald-50 transition-all whitespace-nowrap">Surat Pengantar</a>
+          <a href="#layanan" class="px-3.5 py-2.5 rounded-lg hover:text-[#14452F] hover:bg-[#F8F9F7] transition-colors whitespace-nowrap">Surat Pengantar</a>
         </nav>
 
         <!-- CTA & Tombol Menu Mobile -->
         <div class="flex items-center gap-2.5">
-          <a href="#lapor" class="hidden sm:inline-flex items-center gap-1.5 btn-fresh-primary text-xs px-4 py-2.5 rounded-xl shadow-xs whitespace-nowrap">
-            <i data-lucide="message-square-plus" class="w-3.5 h-3.5"></i> Lapor Warga
+          <a href="#lapor" class="hidden sm:inline-flex btn-civic-primary text-xs px-4 py-2.5 whitespace-nowrap">
+            <i data-lucide="message-square-plus" class="w-4 h-4"></i> Lapor Warga
           </a>
 
-          <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="Buka menu">
+          <button id="mobile-menu-btn" type="button" class="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg border border-[#E2E6E1] text-[#181D1A] hover:bg-[#F8F9F7]" aria-label="Buka menu">
             <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
         </div>
@@ -117,28 +115,28 @@
     </div>
 
     <!-- Mobile Menu Drawer -->
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-5 shadow-xl">
-      <div class="flex flex-col space-y-1 text-xs font-semibold text-slate-800">
-        <a href="#hero" class="mobile-nav-link py-2.5 px-3 rounded-lg hover:bg-emerald-50 hover:text-emerald-800 flex items-center gap-2.5">
-          <i data-lucide="home" class="w-4 h-4 text-emerald-700"></i> Beranda Utama
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-[#E2E6E1] bg-white px-4 pt-3 pb-5">
+      <div class="flex flex-col space-y-1 text-sm font-medium text-[#181D1A]">
+        <a href="#hero" class="mobile-nav-link min-h-[44px] px-3 rounded-lg hover:bg-[#F8F9F7] flex items-center gap-3">
+          <i data-lucide="home" class="w-4 h-4 text-[#14452F]"></i> Beranda Utama
         </a>
-        <a href="#profil" class="mobile-nav-link py-2.5 px-3 rounded-lg hover:bg-emerald-50 hover:text-emerald-800 flex items-center gap-2.5">
-          <i data-lucide="users" class="w-4 h-4 text-emerald-700"></i> Struktur Pengurus RT
+        <a href="#profil" class="mobile-nav-link min-h-[44px] px-3 rounded-lg hover:bg-[#F8F9F7] flex items-center gap-3">
+          <i data-lucide="users" class="w-4 h-4 text-[#14452F]"></i> Struktur Pengurus RT
         </a>
-        <a href="#pengumuman" class="mobile-nav-link py-2.5 px-3 rounded-lg hover:bg-emerald-50 hover:text-emerald-800 flex items-center gap-2.5">
-          <i data-lucide="newspaper" class="w-4 h-4 text-emerald-700"></i> Warta & Pengumuman Warga
+        <a href="#pengumuman" class="mobile-nav-link min-h-[44px] px-3 rounded-lg hover:bg-[#F8F9F7] flex items-center gap-3">
+          <i data-lucide="newspaper" class="w-4 h-4 text-[#14452F]"></i> Warta & Pengumuman Warga
         </a>
-        <a href="#darurat" class="mobile-nav-link py-2.5 px-3 rounded-lg hover:bg-rose-50 text-rose-700 flex items-center gap-2.5 font-bold">
-          <i data-lucide="phone-call" class="w-4 h-4 text-rose-700"></i> Kontak Darurat Lingkungan
+        <a href="#darurat" class="mobile-nav-link min-h-[44px] px-3 rounded-lg hover:bg-[#FDF3EC] text-[#9C430E] flex items-center gap-3 font-semibold">
+          <i data-lucide="phone-call" class="w-4 h-4 text-[#D96B27]"></i> Kontak Darurat Lingkungan
         </a>
-        <a href="#layanan" class="mobile-nav-link py-2.5 px-3 rounded-lg hover:bg-emerald-50 hover:text-emerald-800 flex items-center gap-2.5">
-          <i data-lucide="file-text" class="w-4 h-4 text-emerald-700"></i> Panduan Syarat Surat
+        <a href="#layanan" class="mobile-nav-link min-h-[44px] px-3 rounded-lg hover:bg-[#F8F9F7] flex items-center gap-3">
+          <i data-lucide="file-text" class="w-4 h-4 text-[#14452F]"></i> Panduan Syarat Surat
         </a>
-        <div class="pt-3 border-t border-slate-100 flex flex-col gap-2">
-          <button id="mobile-btn-login" type="button" class="py-2.5 px-3 rounded-lg bg-slate-100 text-slate-700 flex items-center gap-2 font-medium">
-            <i data-lucide="lock" class="w-4 h-4 text-slate-600"></i> <span id="mobile-login-text">Login Pengurus RT</span>
+        <div class="pt-3 mt-2 border-t border-[#E2E6E1] flex flex-col gap-2.5">
+          <button id="mobile-btn-login" type="button" class="min-h-[44px] px-3 rounded-lg bg-[#F8F9F7] border border-[#E2E6E1] text-[#181D1A] flex items-center justify-center gap-2 text-xs font-semibold cursor-pointer">
+            <i data-lucide="lock" class="w-4 h-4 text-[#525C56]"></i> <span id="mobile-login-text">Login Pengurus RT</span>
           </button>
-          <a href="#lapor" class="mobile-nav-link py-2.5 px-3 rounded-lg btn-fresh-primary text-center font-bold">
+          <a href="#lapor" class="mobile-nav-link btn-civic-primary text-xs w-full">
             Formulir Aspirasi Warga
           </a>
         </div>
@@ -146,239 +144,198 @@
     </div>
   </header>
 
-  <!-- 1. HERO SECTION -->
-  <section id="hero" class="pt-12 pb-14 sm:pt-20 sm:pb-20 hero-fresh-bg border-b border-slate-200/80 relative overflow-hidden">
-    <!-- Ambient Light Glow Orbs for Modern Depth -->
-    <div class="ambient-glow-emerald -top-28 -left-28 opacity-70"></div>
-    <div class="ambient-glow-teal top-1/3 -right-28 opacity-60"></div>
-
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
-      
-      <!-- Split Hero Layout -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-12">
+  <!-- 1. HERO SECTION (EDITORIAL & ASYMMETRIC) -->
+  <section id="hero" class="hero-civic-bg border-b border-[#E2E6E1] relative">
+    <div class="hero-civic-fade py-16 sm:py-20 lg:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
         
-        <!-- Kolom Kiri: Informasi Utama & Aksi -->
-        <div class="lg:col-span-8">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-900 text-xs font-bold mb-5 shadow-2xs backdrop-blur-xs">
-            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-            <span id="hero-pill">Portal Warta Pelayanan RT 04 / RW 17 • Perumahan Pondok Tirta Mandala</span>
-          </div>
+        <!-- Asymmetric Split: 60% Left / 40% Right -->
+        <div class="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-10 lg:gap-14 items-start mb-14 lg:mb-16">
           
-          <h1 id="hero-title" class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.12] mb-5">
-            Portal Warta & <span class="text-emerald-700">Pelayanan Warga RT 04</span>
-          </h1>
-
-          <!-- Slogan & Keunggulan Lingkungan -->
-          <div class="flex flex-wrap items-center gap-2.5 mb-6">
-            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white border border-emerald-200 text-emerald-800 text-xs font-bold shadow-2xs">
-              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-700"></i> Bersih & Nyaman
-            </span>
-            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white border border-teal-200 text-teal-800 text-xs font-bold shadow-2xs">
-              <i data-lucide="file-check" class="w-3.5 h-3.5 text-teal-700"></i> Layanan Surat & Warta
-            </span>
-            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white border border-rose-200 text-rose-800 text-xs font-bold shadow-2xs">
-              <i data-lucide="phone-call" class="w-3.5 h-3.5 text-rose-700"></i> Siaga Darurat 24 Jam
-            </span>
-          </div>
-
-          <p id="hero-desc" class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl font-normal">
-            Pusat warta agenda kemasyarakatan, informasi kepengurusan, kontak darurat siaga lingkungan, serta panduan berkas surat pengantar bagi seluruh warga RT 04 / RW 17 Pondok Tirta Mandala, Sukamaju, Cilodong, Depok.
-          </p>
-
-          <!-- Aksi Cepat Warga -->
-          <div class="flex flex-wrap items-center gap-3.5">
-            <a href="#lapor" class="btn-fresh-primary inline-flex items-center gap-2.5 text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-xs">
-              <i data-lucide="message-square" class="w-4 h-4"></i> Sampaikan Aspirasi Warga
-            </a>
-            <a href="#layanan" class="btn-fresh-secondary inline-flex items-center gap-2 text-xs sm:text-sm px-5 py-3.5 rounded-xl shadow-xs">
-              <i data-lucide="file-text" class="w-4 h-4 text-emerald-700"></i> Panduan Surat Pengantar
-            </a>
-            <a href="#darurat" class="inline-flex items-center gap-1.5 text-rose-700 hover:text-rose-800 font-bold text-xs sm:text-sm px-3.5 py-3.5 transition-colors">
-              <i data-lucide="phone-call" class="w-3.5 h-3.5 text-rose-700"></i> Kontak Darurat <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Kolom Kanan: Kartu Profil Balai RT Resmi -->
-        <div class="lg:col-span-4">
-          <div class="civic-card p-6 sm:p-7 bg-gradient-to-b from-white to-emerald-50/50 border border-emerald-100 shadow-md relative overflow-hidden">
-            <div class="flex items-center gap-3.5 pb-5 border-b border-slate-100 mb-5">
-              <div class="p-1.5 rounded-2xl bg-emerald-700 shadow-xs shrink-0">
-                <img src="./assets/images/logo-rt04.jpg" alt="Logo Resmi RT 04 RW 17 Pondok Tirta Mandala" class="w-14 h-14 object-contain rounded-xl bg-white">
-              </div>
-              <div>
-                <p class="font-black text-base sm:text-lg text-slate-900 leading-tight">RT 04 / RW 17 Sukamaju</p>
-                <span class="text-xs text-slate-500 block mt-0.5">Pondok Tirta Mandala, Cilodong</span>
-              </div>
+          <!-- Kolom Kiri (60%): Headline Editorial & 2 CTA -->
+          <div>
+            <div class="flex items-center gap-2.5 mb-5">
+              <span class="w-6 h-[2px] bg-[#D96B27]" aria-hidden="true"></span>
+              <span id="hero-pill" class="font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] text-[#14452F]">
+                PORTAL RESMI WARGA • PONDOK TIRTA MANDALA
+              </span>
             </div>
+            
+            <h1 id="hero-title" class="font-heading text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-[#181D1A] tracking-[-0.025em] leading-[1.08] mb-6">
+              Portal Warta & <span class="text-[#14452F]">Pelayanan Warga RT 04</span>
+            </h1>
 
-            <div class="space-y-3 text-xs text-slate-600">
-              <div class="flex items-start justify-between py-1.5 border-b border-slate-100">
-                <span class="text-slate-500 font-medium">Ketua RT:</span>
-                <span id="hero-ketua-nama" class="font-bold text-slate-900 text-right">Agus Cholif</span>
-              </div>
-              <div class="flex items-start justify-between py-1.5 border-b border-slate-100">
-                <span class="text-slate-500 font-medium">Sekretariat:</span>
-                <span id="hero-sekretariat" class="font-medium text-slate-800 text-right">Balai Warga Blok B</span>
-              </div>
-              <div class="flex items-start justify-between py-1.5 border-b border-slate-100">
-                <span class="text-slate-500 font-medium">Jam Pelayanan:</span>
-                <span id="hero-jam-layanan" class="font-mono text-slate-800 text-right font-semibold">18.30 – 21.00 WIB</span>
-              </div>
-              <div class="flex items-center justify-between pt-1.5">
-                <span class="text-slate-500 font-medium">Status Layanan:</span>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 font-bold text-[11px] shadow-2xs">
-                  <span class="w-2 h-2 rounded-full bg-emerald-600"></span> Pelayanan Aktif
-                </span>
-              </div>
-            </div>
+            <p id="hero-desc" class="text-base sm:text-lg text-[#525C56] leading-relaxed mb-9 max-w-xl font-normal">
+              Pusat informasi resmi, agenda kemasyarakatan, dan panduan administrasi warga RT 04 / RW 17 Pondok Tirta Mandala. Dikelola secara terbuka oleh pengurus untuk pelayanan warga yang cepat dan tertib.
+            </p>
 
-            <div class="mt-6 pt-5 border-t border-slate-100">
-              <a id="hero-wa-btn" href="https://wa.me/6281200000000?text=Halo%20Ketua%20RT%2004,%20saya%20warga%20Pondok%20Tirta%20Mandala." target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 btn-fresh-primary rounded-xl text-xs font-bold transition-all shadow-xs">
-                <i data-lucide="message-square" class="w-4 h-4"></i> Hubungi Pengurus RT via WA
+            <!-- 2 Clean Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3.5">
+              <a href="#lapor" class="btn-civic-primary text-sm">
+                <i data-lucide="message-square" class="w-4 h-4"></i> Sampaikan Aspirasi
+              </a>
+              <a href="#layanan" class="btn-civic-secondary text-sm">
+                <i data-lucide="file-check" class="w-4 h-4 text-[#14452F]"></i> Panduan Surat Pengantar
               </a>
             </div>
-
           </div>
+
+          <!-- Kolom Kanan (40%): Info Balai Warga Notice Board Panel -->
+          <aside aria-label="Info Balai Warga" class="bg-white border border-[#E2E6E1] rounded-xl overflow-hidden">
+            <div class="bg-[#14452F] text-white px-5 py-3.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <i data-lucide="building-2" class="w-4 h-4 text-[#A7F3D0]"></i>
+                <span class="font-mono text-xs font-bold uppercase tracking-wider">Info Balai Warga</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-white/15 text-white font-mono text-[11px] font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#4ADE80]"></span> Layanan Aktif
+              </span>
+            </div>
+
+            <div class="p-5 sm:p-6">
+              <div class="flex items-center gap-3.5 pb-4 mb-4 border-b border-[#E2E6E1]">
+                <img src="./assets/images/logo-rt04.jpg" alt="Logo Resmi RT 04 RW 17 Pondok Tirta Mandala" class="w-12 h-12 rounded-lg object-contain border border-[#E2E6E1] bg-white p-0.5 shrink-0">
+                <div>
+                  <p class="font-heading font-bold text-base text-[#181D1A] leading-tight">RT 04 / RW 17 Sukamaju</p>
+                  <span class="text-xs text-[#525C56] block mt-0.5">Cilodong, Kota Depok 16415</span>
+                </div>
+              </div>
+
+              <dl class="divide-y divide-[#E2E6E1] text-sm">
+                <div class="py-2.5 flex items-center justify-between gap-4">
+                  <dt class="text-xs font-medium text-[#525C56]">Ketua RT</dt>
+                  <dd id="hero-ketua-nama" class="font-semibold text-[#181D1A] text-right">Agus Cholif</dd>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-4">
+                  <dt class="text-xs font-medium text-[#525C56]">Sekretariat</dt>
+                  <dd id="hero-sekretariat" class="font-medium text-[#181D1A] text-right">Balai Warga Blok B</dd>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-4">
+                  <dt class="text-xs font-medium text-[#525C56]">Jam Pelayanan</dt>
+                  <dd id="hero-jam-layanan" class="font-mono text-xs sm:text-[13px] font-semibold text-[#14452F] text-right">18.30 – 21.00 WIB</dd>
+                </div>
+              </dl>
+
+              <div class="mt-5 pt-4 border-t border-[#E2E6E1] flex items-center justify-between gap-3">
+                <a id="hero-wa-btn" href="https://wa.me/6281200000000?text=Halo%20Ketua%20RT%2004,%20saya%20warga%20Pondok%20Tirta%20Mandala." target="_blank" rel="noopener" class="btn-civic-secondary w-full text-xs font-semibold">
+                  <i data-lucide="message-square" class="w-4 h-4 text-[#14452F]"></i> Hubungi Pengurus RT via WA
+                </a>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+
+        <!-- Unified Horizontal Typographic Metric Bar -->
+        <div class="bg-white border border-[#E2E6E1] rounded-xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E6E1]">
+          
+          <div class="px-6 py-5">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525C56] mb-1.5">Kepala Keluarga</div>
+            <div class="flex items-baseline gap-2">
+              <span id="stat-kk" class="font-mono text-2xl sm:text-3xl font-bold text-[#181D1A]">86</span>
+              <span class="text-xs font-medium text-[#525C56]">KK Terdaftar</span>
+            </div>
+          </div>
+
+          <div class="px-6 py-5">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525C56] mb-1.5">Total Jiwa Warga</div>
+            <div class="flex items-baseline gap-2.5 flex-wrap">
+              <span id="stat-warga" class="font-mono text-2xl sm:text-3xl font-bold text-[#181D1A]">328</span>
+              <span id="stat-warga-sub" class="text-xs font-medium text-[#525C56]">162 Pria • 166 Wanita</span>
+            </div>
+          </div>
+
+          <div class="px-6 py-5">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525C56] mb-1.5">Layanan Surat</div>
+            <div class="flex items-baseline gap-2">
+              <span class="font-mono text-2xl sm:text-3xl font-bold text-[#14452F]"><span id="stat-surat-count">5</span> Jenis</span>
+              <span class="text-xs font-medium text-[#525C56]">Bebas Biaya</span>
+            </div>
+          </div>
+
+          <div class="px-6 py-5">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#9C430E] mb-1.5 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#D96B27]"></span> Kegiatan Terdekat
+            </div>
+            <div id="stat-agenda-judul" class="font-heading text-sm sm:text-base font-bold text-[#181D1A] truncate leading-snug">Kerja Bakti Lingkungan</div>
+            <div id="stat-agenda-tgl" class="font-mono text-[11px] text-[#525C56] mt-1 truncate">Minggu, 29 Nov 2026</div>
+          </div>
+
         </div>
 
       </div>
-
-      <!-- Bilah Ringkasan Resmi / 4 Modern Stat Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-        
-        <!-- 1. Kepala Keluarga -->
-        <div class="civic-card p-6 bg-gradient-to-br from-white via-white to-sky-50/60 border border-sky-200/80 shadow-xs">
-          <div class="flex items-center justify-between mb-3.5">
-            <span class="text-xs font-bold text-slate-500 tracking-wider">Kepala Keluarga</span>
-            <div class="squircle-icon w-10 h-10 bg-sky-100 text-sky-800 shrink-0">
-              <i data-lucide="home" class="w-5 h-5"></i>
-            </div>
-          </div>
-          <div id="stat-kk" class="text-2xl sm:text-3xl font-black font-mono-num text-slate-900 leading-tight">86</div>
-          <div class="text-[11px] text-sky-800 mt-3 font-semibold">KK Terdaftar Aktif di Wilayah</div>
-        </div>
-
-        <!-- 2. Total Jiwa Warga -->
-        <div class="civic-card p-6 bg-gradient-to-br from-white via-white to-violet-50/60 border border-violet-200/80 shadow-xs">
-          <div class="flex items-center justify-between mb-3.5">
-            <span class="text-xs font-bold text-slate-500 tracking-wider">Total Jiwa Warga</span>
-            <div class="squircle-icon w-10 h-10 bg-violet-100 text-violet-800 shrink-0">
-              <i data-lucide="users" class="w-5 h-5"></i>
-            </div>
-          </div>
-          <div id="stat-warga" class="text-2xl sm:text-3xl font-black font-mono-num text-slate-900 leading-tight">328</div>
-          <div id="stat-warga-sub" class="text-[11px] text-violet-800 mt-3 font-semibold">162 Pria • 166 Wanita</div>
-        </div>
-
-        <!-- 3. Layanan Surat Pengantar -->
-        <div class="civic-card p-6 bg-gradient-to-br from-white via-white to-emerald-50/60 border border-emerald-200/80 shadow-xs">
-          <div class="flex items-center justify-between mb-3.5">
-            <span class="text-xs font-bold text-slate-500 tracking-wider">Layanan Administrasi</span>
-            <div class="squircle-icon w-10 h-10 bg-emerald-100 text-emerald-800 shrink-0">
-              <i data-lucide="file-check" class="w-5 h-5"></i>
-            </div>
-          </div>
-          <div class="text-2xl sm:text-3xl font-black font-mono-num text-emerald-800 leading-tight"><span id="stat-surat-count">5</span> Jenis</div>
-          <div class="text-[11px] text-emerald-800 mt-3 flex items-center gap-1.5 font-bold">
-            <i data-lucide="check-circle" class="w-3.5 h-3.5 shrink-0 text-emerald-700"></i> Surat Pengantar Bebas Biaya
-          </div>
-        </div>
-
-        <!-- 4. Agenda Warga Terdekat -->
-        <div class="civic-card p-6 bg-gradient-to-br from-white via-white to-amber-50/60 border border-amber-200/80 shadow-xs">
-          <div class="flex items-center justify-between mb-3.5">
-            <span class="text-xs font-bold text-slate-500 tracking-wider">Kegiatan Terdekat</span>
-            <div class="squircle-icon w-10 h-10 bg-amber-100 text-amber-800 shrink-0">
-              <i data-lucide="calendar" class="w-5 h-5"></i>
-            </div>
-          </div>
-          <div id="stat-agenda-judul" class="text-sm font-bold text-slate-900 truncate leading-tight">Kerja Bakti Lingkungan</div>
-          <div id="stat-agenda-tgl" class="text-[11px] text-amber-900 mt-3 font-bold truncate flex items-center gap-1.5">
-            <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-700"></i> Minggu, 29 Nov 2026
-          </div>
-        </div>
-
-      </div>
-
     </div>
   </section>
 
   <!-- 2. PROFIL & STRUKTUR PENGURUS RT -->
-  <section id="profil" class="py-16 sm:py-20">
+  <section id="profil" class="py-20 sm:py-24 bg-[#F8F9F7]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       
       <!-- Section Header -->
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between pb-5 border-b border-slate-200 mb-10 gap-3">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between pb-6 border-b border-[#E2E6E1] mb-12 gap-4">
         <div>
-          <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">Pengurus Rukun Tetangga 04</h2>
-          <p class="text-sm sm:text-base text-slate-600 mt-1.5 font-normal">Struktur resmi dan masa bakti kepengurusan warga periode 2024 – 2029</p>
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#14452F] block mb-2">KEPENGURUSAN LINGKUNGAN</span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-[#181D1A] tracking-[-0.02em]">Pengurus Rukun Tetangga 04</h2>
+          <p class="text-sm sm:text-base text-[#525C56] mt-2 font-normal">Struktur resmi dan masa bakti kepengurusan warga periode 2024 – 2029</p>
         </div>
         <div class="flex items-center gap-3">
-          <button id="btn-tambah-pengurus" type="button" class="admin-only hidden inline-flex items-center gap-1.5 px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer">
-            <i data-lucide="user-plus" class="w-4 h-4"></i> + Tambah Pengurus
+          <button id="btn-tambah-pengurus" type="button" class="admin-only hidden btn-civic-primary text-xs">
+            <i data-lucide="user-plus" class="w-4 h-4"></i> Tambah Pengurus
           </button>
-          <div class="text-xs text-slate-500 font-semibold bg-slate-100 px-3 py-1.5 rounded-lg">SK Resmi RW 17</div>
+          <span class="font-mono text-xs text-[#525C56] font-semibold bg-white border border-[#E2E6E1] px-3.5 py-2 rounded-lg">SK Resmi RW 17</span>
         </div>
       </div>
 
-      <!-- Visi & Misi Ringkas -->
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-12">
-        <div class="md:col-span-5 civic-card p-8 bg-gradient-to-br from-emerald-950 via-slate-900 to-teal-950 text-white border border-emerald-800/40 relative overflow-hidden shadow-lg">
-          <div class="flex items-center gap-2 mb-4">
-            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center">
-              <i data-lucide="compass" class="w-4 h-4"></i>
-            </div>
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Visi Lingkungan</span>
-          </div>
-
-          <h3 class="text-lg font-bold mb-3.5 text-white">Visi RT 04 Sukamaju</h3>
-          <blockquote id="profil-visi" class="text-sm text-slate-200 leading-relaxed italic border-l-2 border-emerald-500 pl-4">
-            "Mewujudkan lingkungan RT 04 yang aman, asri, religius, guyub rukun, dan berdaya melalui semangat gotong royong serta transparansi pelayanan digital."
+      <!-- Visi & Misi Editorial Split-Quote Block -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 pb-12 mb-12 border-b border-[#E2E6E1]">
+        <div class="lg:col-span-5">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#14452F] block mb-3">Visi Lingkungan</span>
+          <blockquote id="profil-visi" class="font-heading text-xl sm:text-2xl font-bold text-[#181D1A] leading-snug border-l-4 border-[#14452F] pl-5">
+            "Terwujudnya lingkungan RT 04 / RW 17 Pondok Tirta Mandala yang Bersih, Nyaman, dan Religius berlandaskan semangat kebersamaan dan gotong royong."
           </blockquote>
         </div>
 
-        <div class="md:col-span-7 civic-card p-8 border border-slate-200 shadow-xs">
-          <div class="flex items-center gap-2 mb-4">
-            <div class="w-8 h-8 rounded-lg bg-teal-50 text-teal-800 flex items-center justify-center">
-              <i data-lucide="target" class="w-4 h-4"></i>
-            </div>
-            <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Misi & Program Utama</span>
-          </div>
-
-          <h3 class="text-lg font-bold text-slate-900 mb-3.5">Fokus Pelayanan Pengurus</h3>
-          <ul id="profil-misi-list" class="space-y-3 text-xs sm:text-sm text-slate-700">
+        <div class="lg:col-span-7">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#525C56] block mb-3">Misi & Fokus Pelayanan</span>
+          <ul id="profil-misi-list" class="divide-y divide-[#E2E6E1]">
             <!-- Populated via JS -->
           </ul>
         </div>
       </div>
 
-      <!-- 1. DEWAN PENASEHAT RT 04 -->
-      <div class="mb-10">
-        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700 mb-4 flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span> Dewan Penasehat RT 04
-        </h3>
-        <div id="penasehat-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <!-- Segmented Controls / Horizontal Tabs untuk Struktur Pengurus -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div id="pengurus-tabs" role="tablist" aria-label="Kategori Pengurus RT" class="inline-flex flex-wrap gap-1.5 p-1.5 bg-[#EFF2EE] border border-[#E2E6E1] rounded-xl">
+          <button type="button" role="tab" aria-selected="true" data-pengurus-tab="inti" class="pengurus-tab-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-transparent">
+            Pengurus Inti
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-pengurus-tab="seksi" class="pengurus-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-[#525C56] hover:text-[#181D1A] border border-transparent">
+            Seksi Kerja & Humas Blok
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-pengurus-tab="penasehat" class="pengurus-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-[#525C56] hover:text-[#181D1A] border border-transparent">
+            Dewan Penasehat
+          </button>
+        </div>
+        <span class="text-xs text-[#525C56] font-medium">Klik tab untuk melihat daftar pengurus per bidang</span>
+      </div>
+
+      <!-- Tab Panel 1: PENGURUS INTI -->
+      <div id="panel-pengurus-inti" role="tabpanel">
+        <div id="pengurus-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <!-- Populated by JS -->
         </div>
       </div>
 
-      <!-- 2. PENGURUS INTI RT 04 -->
-      <div class="mb-10">
-        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700 mb-4 flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> Pengurus Inti RT 04
-        </h3>
-        <div id="pengurus-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+      <!-- Tab Panel 2: SEKSI KERJA & HUMAS BLOK -->
+      <div id="panel-pengurus-seksi" role="tabpanel" class="hidden">
+        <div id="seksi-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <!-- Populated by JS -->
         </div>
       </div>
 
-      <!-- 3. SEKSI-SEKSI KERJA & KOORDINATOR BLOK -->
-      <div>
-        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700 mb-4 flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span> Seksi-Seksi Kerja & Humas Wilayah Blok
-        </h3>
-        <div id="seksi-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <!-- Tab Panel 3: DEWAN PENASEHAT -->
+      <div id="panel-pengurus-penasehat" role="tabpanel" class="hidden">
+        <div id="penasehat-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-5">
           <!-- Populated by JS -->
         </div>
       </div>
@@ -386,54 +343,54 @@
     </div>
   </section>
 
-  <!-- 3. PAPAN PENGUMUMAN & AGENDA WARGA -->
-  <section id="pengumuman" class="py-16 sm:py-20 bg-white border-y border-slate-200/80">
+  <!-- 3. PAPAN PENGUMUMAN & AGENDA WARGA (DIGITAL BULLETIN BOARD) -->
+  <section id="pengumuman" class="py-20 sm:py-24 bg-white border-y border-[#E2E6E1]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       
       <!-- Section Header -->
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between pb-5 border-b border-slate-200 mb-10 gap-4">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between pb-6 border-b border-[#E2E6E1] mb-10 gap-5">
         <div>
-          <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">Papan Pengumuman & Agenda</h2>
-          <p class="text-sm sm:text-base text-slate-600 mt-1.5 font-normal">Himbauan resmi, agenda posyandu, kerja bakti, dan sosialisasi kemasyarakatan lingkungan.</p>
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#14452F] block mb-2">WARTA LINGKUNGAN TERKINI</span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-[#181D1A] tracking-[-0.02em]">Papan Pengumuman & Agenda</h2>
+          <p class="text-sm sm:text-base text-[#525C56] mt-2 font-normal">Himbauan resmi, agenda posyandu, kerja bakti, dan informasi kemasyarakatan warga.</p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5">
-          <button id="btn-tambah-pengumuman" type="button" class="admin-only hidden inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-colors cursor-pointer">
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="btn-tambah-pengumuman" type="button" class="admin-only hidden btn-civic-primary text-xs">
             <i data-lucide="plus" class="w-4 h-4"></i> Buat Pengumuman
           </button>
           
           <div id="pengumuman-filter-btns" class="flex flex-wrap gap-2 text-xs">
-            <button data-cat="all" class="filter-btn active px-4 py-2 rounded-xl bg-emerald-700 text-white font-bold">Semua</button>
-            <button data-cat="Kebersihan & Kesehatan" class="filter-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 font-medium">Kerja Bakti</button>
-            <button data-cat="Kesehatan" class="filter-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 font-medium">Posyandu</button>
-            <button data-cat="Keamanan" class="filter-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 font-medium">Keamanan</button>
-            <button data-cat="Administrasi" class="filter-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 font-medium">Administrasi</button>
+            <button data-cat="all" class="filter-btn active px-4 py-2 rounded-lg bg-[#14452F] text-white border border-[#14452F] font-semibold">Semua</button>
+            <button data-cat="Kebersihan & Kesehatan" class="filter-btn px-4 py-2 rounded-lg bg-[#F8F9F7] text-[#525C56] border border-[#E2E6E1] hover:border-[#14452F] hover:text-[#14452F] font-medium">Kerja Bakti</button>
+            <button data-cat="Kesehatan" class="filter-btn px-4 py-2 rounded-lg bg-[#F8F9F7] text-[#525C56] border border-[#E2E6E1] hover:border-[#14452F] hover:text-[#14452F] font-medium">Posyandu</button>
+            <button data-cat="Keamanan" class="filter-btn px-4 py-2 rounded-lg bg-[#F8F9F7] text-[#525C56] border border-[#E2E6E1] hover:border-[#14452F] hover:text-[#14452F] font-medium">Keamanan</button>
+            <button data-cat="Administrasi" class="filter-btn px-4 py-2 rounded-lg bg-[#F8F9F7] text-[#525C56] border border-[#E2E6E1] hover:border-[#14452F] hover:text-[#14452F] font-medium">Administrasi</button>
           </div>
         </div>
       </div>
 
-      <!-- Grid Pengumuman -->
-      <div id="pengumuman-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Bulletin Grid -->
+      <div id="pengumuman-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <!-- Populated via JS -->
       </div>
 
     </div>
   </section>
 
-  <!-- 4. KONTAK DARURAT LINGKUNGAN -->
-  <section id="darurat" class="py-16 sm:py-20 bg-rose-50/30 border-b border-rose-100">
+  <!-- 4. KONTAK DARURAT LINGKUNGAN (QUICK-DIAL DIRECTORY) -->
+  <section id="darurat" class="py-20 sm:py-24 bg-[#F8F9F7]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       
       <!-- Section Header -->
-      <div class="pb-5 border-b border-rose-200 mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div class="pb-6 border-b border-[#E2E6E1] mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight flex items-center gap-3">
-            <span class="w-3.5 h-3.5 rounded-full bg-rose-600"></span> Kontak Darurat & Instansi Terkait
-          </h2>
-          <p class="text-sm sm:text-base text-slate-600 mt-1.5 font-normal">Daftar kontak kepolisian, babinsa, bhabinkamtibmas, pos damkar, dan ambulans siaga 24 jam.</p>
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9C430E] block mb-2">DIREKTORI SIAGA 24 JAM</span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-[#181D1A] tracking-[-0.02em]">Kontak Darurat & Instansi Terkait</h2>
+          <p class="text-sm sm:text-base text-[#525C56] mt-2 font-normal">Nomor cepat kepolisian, Babinsa, Bhabinkamtibmas, pos damkar, dan layanan kesehatan siaga 24 jam.</p>
         </div>
-        <div class="text-xs text-rose-800 font-bold bg-rose-50 px-4 py-2 rounded-full border border-rose-200 flex items-center gap-1.5">
-          <i data-lucide="shield-alert" class="w-4 h-4 text-rose-700"></i> Siaga Warga 24 Jam
+        <div class="inline-flex items-center gap-2 text-xs text-[#9C430E] font-bold bg-[#FDF3EC] px-4 py-2.5 rounded-lg border border-[#F2CBB2] shrink-0">
+          <i data-lucide="shield-alert" class="w-4 h-4 text-[#D96B27]"></i> Ketuk nomor untuk memanggil langsung
         </div>
       </div>
 
@@ -445,63 +402,64 @@
   </section>
 
   <!-- 5. LAYANAN ADMINISTRASI & FORM PENGADUAN WARGA -->
-  <section id="layanan" class="py-16 sm:py-20 bg-white">
+  <section id="layanan" class="py-20 sm:py-24 bg-white border-t border-[#E2E6E1]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       
-      <div class="pb-5 border-b border-slate-200 mb-10">
-        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">Administrasi Warga & Pengaduan</h2>
-        <p class="text-sm sm:text-base text-slate-600 mt-1.5 font-normal">Panduan berkas surat pengantar RT serta penyampaian aspirasi warga tanpa server perantara.</p>
+      <div class="pb-6 border-b border-[#E2E6E1] mb-12">
+        <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#14452F] block mb-2">PELAYANAN ADMINISTRASI</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-[#181D1A] tracking-[-0.02em]">Surat Pengantar & Aspirasi Warga</h2>
+        <p class="text-sm sm:text-base text-[#525C56] mt-2 font-normal">Panduan resmi persyaratan berkas surat pengantar RT serta kanal penyampaian laporan warga langsung ke pengurus.</p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         
-        <!-- Accordion Syarat Surat Pengantar -->
+        <!-- Kiri: Checklist Syarat Surat Pengantar -->
         <div class="lg:col-span-6">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-              <i data-lucide="file-check" class="w-4 h-4 text-emerald-700"></i> Persyaratan Surat Pengantar RT
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <h3 class="font-heading text-lg font-bold text-[#181D1A] flex items-center gap-2">
+              <i data-lucide="clipboard-check" class="w-5 h-5 text-[#14452F]"></i> Persyaratan Surat Pengantar RT
             </h3>
-            <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">Bebas Biaya</span>
+            <span class="font-mono text-[11px] font-bold text-[#14452F] bg-[#EEF4F0] px-3 py-1 rounded-md border border-[#C8DCD0]">BEBAS BIAYA</span>
           </div>
-          <p class="text-xs text-slate-500 mb-5 font-normal">Pilih jenis dokumen di bawah untuk memeriksa syarat berkas yang harus disiapkan:</p>
+          <p class="text-sm text-[#525C56] mb-6">Pilih jenis layanan surat di bawah untuk memeriksa daftar kelengkapan berkas yang harus disiapkan:</p>
 
-          <div id="surat-accordion" class="space-y-3.5">
+          <div id="surat-accordion" class="space-y-3">
             <!-- Populated via JS -->
           </div>
         </div>
 
-        <!-- Formulir Aspirasi & Pengaduan Warga -->
+        <!-- Kanan: Formulir Aspirasi & Pengaduan Warga -->
         <div id="lapor" class="lg:col-span-6">
-          <div class="civic-card p-7 sm:p-8 border-emerald-200 bg-gradient-to-b from-white to-emerald-50/30 shadow-sm">
+          <div class="bg-[#F8F9F7] border border-[#E2E6E1] rounded-xl p-6 sm:p-8">
             
-            <div class="pb-4 border-b border-slate-100 mb-5">
-              <h3 class="text-base font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                <i data-lucide="send" class="w-4 h-4 text-emerald-700"></i> Formulir Aspirasi & Pengaduan
+            <div class="pb-5 border-b border-[#E2E6E1] mb-6">
+              <h3 class="font-heading text-lg font-bold text-[#181D1A] flex items-center gap-2">
+                <i data-lucide="send" class="w-5 h-5 text-[#14452F]"></i> Formulir Aspirasi & Pengaduan
               </h3>
-              <p class="text-xs text-slate-500 mt-1">Pesan akan diteruskan otomatis ke nomor WhatsApp Ketua RT 04.</p>
+              <p class="text-xs sm:text-sm text-[#525C56] mt-1">Laporan akan diformat otomatis dan dikirim langsung ke WhatsApp Ketua RT 04.</p>
             </div>
 
-            <form id="form-pengaduan" class="space-y-4 text-xs">
+            <form id="form-pengaduan" class="space-y-4 text-sm">
               
               <div>
-                <label for="lapor-nama" class="block font-semibold text-slate-700 mb-1.5">Nama Lengkap Warga <span class="text-rose-600">*</span></label>
-                <input type="text" id="lapor-nama" required placeholder="Contoh: Bpk. Budi Prasetyo" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 text-xs">
+                <label for="lapor-nama" class="block text-xs font-semibold text-[#181D1A] mb-1.5">Nama Lengkap Warga <span class="text-[#D96B27]">*</span></label>
+                <input type="text" id="lapor-nama" required placeholder="Contoh: Bpk. Budi Prasetyo" class="civic-input px-3.5 py-2.5 text-sm">
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="lapor-alamat" class="block font-semibold text-slate-700 mb-1.5">Blok / Nomor Rumah <span class="text-rose-600">*</span></label>
-                  <input type="text" id="lapor-alamat" required placeholder="Contoh: Blok B2 No. 08" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 text-xs">
+                  <label for="lapor-alamat" class="block text-xs font-semibold text-[#181D1A] mb-1.5">Blok / Nomor Rumah <span class="text-[#D96B27]">*</span></label>
+                  <input type="text" id="lapor-alamat" required placeholder="Contoh: Blok P2 No. 08" class="civic-input px-3.5 py-2.5 text-sm">
                 </div>
                 <div>
-                  <label for="lapor-wa" class="block font-semibold text-slate-700 mb-1.5">Nomor WhatsApp Pelapor <span class="text-rose-600">*</span></label>
-                  <input type="tel" id="lapor-wa" required placeholder="Contoh: 08123456789" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 text-xs">
+                  <label for="lapor-wa" class="block text-xs font-semibold text-[#181D1A] mb-1.5">Nomor WhatsApp Pelapor <span class="text-[#D96B27]">*</span></label>
+                  <input type="tel" id="lapor-wa" required placeholder="Contoh: 08123456789" class="civic-input px-3.5 py-2.5 text-sm font-mono">
                 </div>
               </div>
 
               <div>
-                <label for="lapor-kategori" class="block font-semibold text-slate-700 mb-1.5">Kategori Masalah <span class="text-rose-600">*</span></label>
-                <select id="lapor-kategori" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 bg-white text-xs">
+                <label for="lapor-kategori" class="block text-xs font-semibold text-[#181D1A] mb-1.5">Kategori Masalah <span class="text-[#D96B27]">*</span></label>
+                <select id="lapor-kategori" required class="civic-input px-3.5 py-2.5 text-sm">
                   <option value="" disabled selected>Pilih Kategori...</option>
                   <option value="Kebersihan & Pengangkutan Sampah">Kebersihan & Pengangkutan Sampah</option>
                   <option value="Keamanan & Ketertiban Lingkungan">Keamanan & Ketertiban Lingkungan</option>
@@ -514,17 +472,17 @@
               </div>
 
               <div>
-                <label for="lapor-pesan" class="block font-semibold text-slate-700 mb-1.5">Uraian Laporan / Aspirasi <span class="text-rose-600">*</span></label>
-                <textarea id="lapor-pesan" rows="4" required placeholder="Tuliskan keterangan detail mengenai lokasi atau masalah yang ingin disampaikan..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 resize-none text-xs"></textarea>
+                <label for="lapor-pesan" class="block text-xs font-semibold text-[#181D1A] mb-1.5">Uraian Laporan / Aspirasi <span class="text-[#D96B27]">*</span></label>
+                <textarea id="lapor-pesan" rows="4" required placeholder="Tuliskan keterangan detail mengenai lokasi atau hal yang ingin disampaikan..." class="civic-input px-3.5 py-2.5 text-sm resize-none"></textarea>
               </div>
 
-              <div class="text-xs text-slate-700 leading-normal bg-emerald-50 p-3.5 rounded-xl border border-emerald-200 flex items-start gap-2.5">
-                <i data-lucide="info" class="w-4 h-4 text-emerald-800 shrink-0 mt-0.5"></i>
-                <span>Laporan tidak disimpan di server luar. Begitu tombol ditekan, aplikasi WhatsApp akan terbuka otomatis dengan pesan terstruktur.</span>
+              <div class="text-xs text-[#525C56] leading-relaxed bg-white p-3.5 rounded-lg border border-[#E2E6E1] flex items-start gap-2.5">
+                <i data-lucide="shield-check" class="w-4 h-4 text-[#14452F] shrink-0 mt-0.5"></i>
+                <span>Privasi terjaga: data formulir tidak disimpan di server luar dan langsung diteruskan melalui aplikasi WhatsApp Anda.</span>
               </div>
 
-              <button type="submit" class="w-full py-3.5 px-4 btn-fresh-primary text-xs sm:text-sm font-bold rounded-xl shadow-xs">
-                Kirim Laporan via WhatsApp
+              <button type="submit" class="btn-civic-primary w-full text-sm mt-1">
+                <i data-lucide="message-square" class="w-4 h-4"></i> Kirim Laporan via WhatsApp
               </button>
 
             </form>
@@ -537,72 +495,79 @@
     </div>
   </section>
 
-  <!-- 7. FOOTER RESMI RT -->
-  <footer class="bg-slate-900 text-slate-400 pt-16 pb-12 text-xs border-t-2 border-emerald-700">
+  <!-- 6. FOOTER RESMI RT (3-COLUMN CIVIC FOOTER) -->
+  <footer class="bg-[#181D1A] text-[#A8B2AC] pt-16 pb-12 text-xs border-t-4 border-[#14452F]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 mb-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 mb-12">
         
+        <!-- Kolom 1: Identitas -->
         <div class="md:col-span-5">
           <div class="flex items-center gap-3 mb-4">
-            <div class="p-1 rounded-xl bg-emerald-700 text-white shadow-xs">
-              <img src="./assets/images/logo-rt04.jpg" alt="Logo RT 04 RW 17" class="w-9 h-9 rounded-lg object-contain bg-white">
+            <div class="p-1 rounded-lg bg-white shrink-0">
+              <img src="./assets/images/logo-rt04.jpg" alt="Logo RT 04 RW 17" class="w-9 h-9 rounded object-contain">
             </div>
             <div>
-              <span id="footer-rt-title" class="font-extrabold text-base text-white block">RT 04 / RW 17</span>
-              <span id="footer-rt-sub" class="text-xs text-slate-400">Pondok Tirta Mandala, Kel. Sukamaju, Kec. Cilodong, Kota Depok</span>
+              <span id="footer-rt-title" class="font-heading font-extrabold text-base text-white block">RT 04 / RW 17</span>
+              <span id="footer-rt-sub" class="text-xs text-[#A8B2AC]">Pondok Tirta Mandala, Kel. Sukamaju, Kec. Cilodong, Depok</span>
             </div>
           </div>
-          <p id="footer-rt-desc" class="text-slate-400 leading-relaxed mb-5 text-xs sm:text-sm max-w-sm">
-            Portal warta dan pelayanan digital warga RT 04 Sukamaju. Dikelola secara mandiri oleh pengurus RT untuk keterbukaan informasi, pelayanan warga, dan ketertiban bersama.
+          <p id="footer-rt-desc" class="text-[#A8B2AC] leading-relaxed mb-6 text-xs sm:text-sm max-w-md">
+            Pusat informasi resmi, agenda kemasyarakatan, dan panduan administrasi warga RT 04 / RW 17 Pondok Tirta Mandala. Dikelola secara terbuka oleh pengurus untuk pelayanan warga yang cepat dan tertib.
           </p>
-          <div class="flex items-center gap-2.5">
-            <a id="footer-wa-btn" href="#" target="_blank" rel="noopener" class="px-4 py-2.5 bg-emerald-950 hover:bg-emerald-900 text-emerald-300 rounded-xl text-xs font-semibold border border-emerald-800 transition-colors">
-              Grup WhatsApp Warga
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a id="footer-wa-btn" href="#" target="_blank" rel="noopener" class="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 bg-[#14452F] hover:bg-[#1B5B3E] text-white rounded-lg text-xs font-semibold transition-colors">
+              <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Grup WhatsApp Warga
             </a>
-            <a id="footer-maps-btn" href="#" target="_blank" rel="noopener" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-medium border border-slate-700 transition-colors">
-              Peta Lokasi
+            <a id="footer-maps-btn" href="#" target="_blank" rel="noopener" class="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 bg-[#252C28] hover:bg-[#313A35] text-white rounded-lg text-xs font-medium border border-[#38423C] transition-colors">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Peta Lokasi
             </a>
           </div>
         </div>
 
+        <!-- Kolom 2: Navigasi -->
         <div class="md:col-span-3">
-          <p class="font-bold text-white uppercase text-xs tracking-wider mb-4">Tautan Halaman</p>
-          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-400">
-            <li><a href="#hero" class="hover:text-emerald-300 transition-colors">Beranda Utama</a></li>
-            <li><a href="#profil" class="hover:text-emerald-300 transition-colors">Struktur Pengurus RT</a></li>
-            <li><a href="#pengumuman" class="hover:text-emerald-300 transition-colors">Papan Pengumuman</a></li>
-            <li><a href="#darurat" class="hover:text-rose-400 transition-colors font-medium">Kontak Darurat Lingkungan</a></li>
-            <li><a href="#layanan" class="hover:text-emerald-300 transition-colors">Syarat Surat Pengantar</a></li>
+          <p class="font-mono font-bold text-white uppercase text-[11px] tracking-wider mb-4">Navigasi Portal</p>
+          <ul class="space-y-3 text-xs sm:text-sm text-[#A8B2AC]">
+            <li><a href="#hero" class="hover:text-white transition-colors">Beranda Utama</a></li>
+            <li><a href="#profil" class="hover:text-white transition-colors">Struktur Pengurus RT</a></li>
+            <li><a href="#pengumuman" class="hover:text-white transition-colors">Papan Pengumuman</a></li>
+            <li><a href="#darurat" class="hover:text-[#FDBA74] text-[#FDBA74] transition-colors font-medium">Kontak Darurat 24 Jam</a></li>
+            <li><a href="#layanan" class="hover:text-white transition-colors">Syarat Surat Pengantar</a></li>
           </ul>
         </div>
 
+        <!-- Kolom 3: Sekretariat & Jam Pelayanan -->
         <div class="md:col-span-4">
-          <p class="font-bold text-white uppercase text-xs tracking-wider mb-4">Sekretariat & Balai Warga</p>
-          <div class="space-y-2.5 text-slate-400 text-xs sm:text-sm">
-            <div class="flex items-start gap-2.5">
-              <span class="text-slate-500 shrink-0">Alamat:</span>
-              <span id="footer-alamat" class="text-slate-300">Balai Warga RT 04 / RW 17, Perumahan Pondok Tirta Mandala</span>
+          <p class="font-mono font-bold text-white uppercase text-[11px] tracking-wider mb-4">Sekretariat & Jam Pelayanan</p>
+          <dl class="space-y-3 text-xs sm:text-sm">
+            <div>
+              <dt class="font-mono text-[10px] uppercase tracking-wider text-[#7D8A82]">Alamat Balai Warga</dt>
+              <dd id="footer-alamat" class="text-[#E2E6E1] mt-0.5 leading-relaxed">Balai Warga RT 04 / RW 17, Perumahan Pondok Tirta Mandala</dd>
             </div>
-            <div class="flex items-start gap-2.5">
-              <span class="text-slate-500 shrink-0">Pelayanan:</span>
-              <span id="footer-jam" class="text-slate-300">Senin - Sabtu: 08.00 - 21.00 WIB</span>
+            <div>
+              <dt class="font-mono text-[10px] uppercase tracking-wider text-[#7D8A82]">Pelayanan Tatap Muka (Balai)</dt>
+              <dd id="footer-jam" class="font-mono text-[#E2E6E1] mt-0.5">18.30 – 21.00 WIB</dd>
             </div>
-            <div class="flex items-start gap-2.5">
-              <span class="text-slate-500 shrink-0">Email:</span>
-              <span id="footer-email" class="text-slate-300">rt04rw17.sukamaju@gmail.com</span>
+            <div>
+              <dt class="font-mono text-[10px] uppercase tracking-wider text-[#7D8A82]">Layanan Online (WhatsApp)</dt>
+              <dd id="footer-jam-online" class="font-mono text-[#E2E6E1] mt-0.5">Senin – Sabtu: 08.00 – 21.00 WIB</dd>
             </div>
-          </div>
+            <div>
+              <dt class="font-mono text-[10px] uppercase tracking-wider text-[#7D8A82]">Email Resmi</dt>
+              <dd id="footer-email" class="font-mono text-[#E2E6E1] mt-0.5">rt04rw17.sukamaju@gmail.com</dd>
+            </div>
+          </dl>
         </div>
 
       </div>
 
-      <div class="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div class="pt-8 border-t border-[#2A322D] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#7D8A82]">
         <div>
           © <span id="copyright-year">2026</span> <span id="footer-copy-name">Rukun Tetangga 04 / RW 17 Sukamaju</span>. Hak cipta dilindungi.
         </div>
-        <div class="flex items-center gap-3">
-          <a href="#hero" class="hover:text-emerald-300 transition-colors font-medium">Kembali ke Atas ↑</a>
+        <div>
+          <a href="#hero" class="hover:text-white transition-colors font-medium">Kembali ke Atas ↑</a>
         </div>
       </div>
 
@@ -612,35 +577,35 @@
   <!-- ========================================================================= -->
   <!-- MODAL DETAIL PENGUMUMAN -->
   <!-- ========================================================================= -->
-  <div id="pengumuman-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs modal-backdrop" role="dialog" aria-modal="true">
-    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto modal-content shadow-2xl border border-slate-200">
+  <div id="pengumuman-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#181D1A]/60 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="bg-white max-w-lg w-full max-h-[90vh] overflow-y-auto modal-content">
       <div class="p-6 sm:p-7">
-        <div class="flex items-center justify-between pb-4 border-b border-slate-200 mb-5">
-          <div class="flex items-center gap-2">
-            <span id="modal-category" class="text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200">
+        <div class="flex items-center justify-between pb-4 border-b border-[#E2E6E1] mb-5">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span id="modal-category" class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-[#EEF4F0] text-[#14452F] border border-[#C8DCD0]">
               Kategori
             </span>
-            <span class="text-xs text-slate-500">• <span id="modal-date">-</span></span>
+            <span class="font-mono text-xs text-[#525C56]">• <span id="modal-date">-</span></span>
           </div>
-          <button id="modal-close-btn" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
+          <button id="modal-close-btn" type="button" class="w-9 h-9 rounded-lg bg-[#F8F9F7] border border-[#E2E6E1] hover:bg-[#EFF2EE] text-[#181D1A] flex items-center justify-center transition-colors cursor-pointer">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
 
-        <h2 id="modal-title" class="text-xl font-bold text-slate-900 mb-3 leading-snug">Judul Pengumuman</h2>
+        <h2 id="modal-title" class="font-heading text-xl font-bold text-[#181D1A] mb-3.5 leading-snug">Judul Pengumuman</h2>
         
-        <div class="flex items-center gap-2 text-xs text-slate-700 bg-emerald-50 px-4 py-2.5 rounded-xl mb-5 border border-emerald-200">
-          <i data-lucide="map-pin" class="w-4 h-4 text-emerald-800 shrink-0"></i>
-          <span>Lokasi: <strong id="modal-location" class="text-slate-900">-</strong></span>
+        <div class="flex items-center gap-2 text-xs text-[#181D1A] bg-[#F8F9F7] px-4 py-2.5 rounded-lg mb-5 border border-[#E2E6E1]">
+          <i data-lucide="map-pin" class="w-4 h-4 text-[#14452F] shrink-0"></i>
+          <span>Lokasi: <strong id="modal-location" class="text-[#181D1A]">-</strong></span>
         </div>
 
-        <div id="modal-body-text" class="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-3"></div>
+        <div id="modal-body-text" class="text-sm text-[#525C56] leading-relaxed space-y-3"></div>
 
-        <div class="mt-6 pt-5 border-t border-slate-200 flex items-center justify-end gap-3">
-          <button id="modal-close-btn-bottom" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+        <div class="mt-6 pt-5 border-t border-[#E2E6E1] flex items-center justify-end gap-3">
+          <button id="modal-close-btn-bottom" type="button" class="btn-civic-secondary text-xs">
             Tutup
           </button>
-          <a id="modal-share-wa" href="#" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold inline-flex items-center gap-2 shadow-xs">
+          <a id="modal-share-wa" href="#" target="_blank" rel="noopener" class="btn-civic-primary text-xs">
             <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Bagikan ke Grup WA
           </a>
         </div>
@@ -651,53 +616,53 @@
   <!-- ========================================================================= -->
   <!-- MODAL: LOGIN PENGURUS RT -->
   <!-- ========================================================================= -->
-  <div id="modal-login" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs modal-backdrop" role="dialog" aria-modal="true">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 sm:p-7 modal-content shadow-2xl border border-slate-200">
-      <div class="flex items-center justify-between pb-4 border-b border-slate-200 mb-5">
+  <div id="modal-login" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#181D1A]/60 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="bg-white max-w-sm w-full p-6 sm:p-7 modal-content">
+      <div class="flex items-center justify-between pb-4 border-b border-[#E2E6E1] mb-5">
         <div>
-          <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Akses Pengurus RT</h2>
-          <p class="text-xs text-slate-500">Kelola warta pengumuman & data pengurus</p>
+          <h2 class="font-heading text-sm font-bold text-[#181D1A] uppercase tracking-wider">Akses Pengurus RT</h2>
+          <p class="text-xs text-[#525C56]">Kelola warta pengumuman & data pengurus</p>
         </div>
-        <button id="modal-login-close" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+        <button id="modal-login-close" type="button" class="w-9 h-9 rounded-lg bg-[#F8F9F7] border border-[#E2E6E1] hover:bg-[#EFF2EE] text-[#181D1A] flex items-center justify-center cursor-pointer">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
       <form id="form-admin-login" class="space-y-4 text-xs">
         <div>
-          <label for="admin-username" class="block font-semibold text-slate-700 mb-1">Username Pengurus</label>
-          <input type="text" id="admin-username" required placeholder="Masukkan username pengurus" autocomplete="username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20">
+          <label for="admin-username" class="block font-semibold text-[#181D1A] mb-1.5">Username Pengurus</label>
+          <input type="text" id="admin-username" required placeholder="Masukkan username pengurus" autocomplete="username" class="civic-input px-3.5 py-2.5 text-sm">
         </div>
 
         <div>
-          <label for="admin-password" class="block font-semibold text-slate-700 mb-1">Kata Sandi (Password)</label>
+          <label for="admin-password" class="block font-semibold text-[#181D1A] mb-1.5">Kata Sandi (Password)</label>
           <div class="relative">
-            <input type="password" id="admin-password" required placeholder="Masukkan kata sandi" autocomplete="current-password" class="w-full pl-3.5 pr-9 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 font-mono">
-            <button type="button" id="btn-toggle-pw" class="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 focus:outline-none cursor-pointer" title="Lihat/Sembunyikan Kata Sandi">
+            <input type="password" id="admin-password" required placeholder="Masukkan kata sandi" autocomplete="current-password" class="civic-input pl-3.5 pr-10 py-2.5 text-sm font-mono">
+            <button type="button" id="btn-toggle-pw" class="absolute right-2.5 top-2.5 w-7 h-7 flex items-center justify-center text-[#525C56] hover:text-[#181D1A] cursor-pointer" title="Lihat/Sembunyikan Kata Sandi">
               <i data-lucide="eye" id="icon-toggle-pw" class="w-4 h-4"></i>
             </button>
           </div>
         </div>
 
-        <div id="login-error-msg" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-medium">
+        <div id="login-error-msg" class="hidden p-3 rounded-lg bg-[#FDF3EC] border border-[#F2CBB2] text-xs text-[#9C430E] font-medium">
           Username atau kata sandi tidak sesuai.
         </div>
 
-        <div class="text-[11px] text-slate-700 bg-emerald-50 p-3.5 rounded-xl border border-emerald-200 leading-relaxed">
+        <div class="text-[11px] text-[#525C56] bg-[#F8F9F7] p-3.5 rounded-lg border border-[#E2E6E1] leading-relaxed">
           <div class="flex items-start gap-2">
-            <i data-lucide="shield-alert" class="w-4 h-4 text-emerald-800 shrink-0 mt-0.5"></i>
+            <i data-lucide="shield-alert" class="w-4 h-4 text-[#14452F] shrink-0 mt-0.5"></i>
             <div>
-              <strong class="text-slate-900 font-semibold block mb-0.5">Area Terbatas Pengurus RT</strong>
+              <strong class="text-[#181D1A] font-semibold block mb-0.5">Area Terbatas Pengurus RT</strong>
               Warga umum dapat mengakses seluruh warta pengumuman, kontak darurat, dan layanan warga tanpa perlu login.
             </div>
           </div>
         </div>
 
         <div class="pt-2 flex items-center justify-end gap-2.5">
-          <button id="btn-cancel-login" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">
+          <button id="btn-cancel-login" type="button" class="btn-civic-secondary text-xs">
             Batal
           </button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl btn-fresh-primary text-xs font-bold shadow-xs">
+          <button type="submit" class="btn-civic-primary text-xs">
             Masuk
           </button>
         </div>
@@ -708,14 +673,14 @@
   <!-- ========================================================================= -->
   <!-- MODAL: FORM CRUD PENGUMUMAN -->
   <!-- ========================================================================= -->
-  <div id="modal-pengumuman-form" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs modal-backdrop" role="dialog" aria-modal="true">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 modal-content shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between pb-4 border-b border-slate-200 mb-5">
+  <div id="modal-pengumuman-form" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#181D1A]/60 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="bg-white max-w-lg w-full p-6 sm:p-7 modal-content max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-[#E2E6E1] mb-5">
         <div>
-          <h2 id="modal-pengumuman-title" class="text-sm font-bold text-slate-900 uppercase tracking-wider">Kelola Pengumuman</h2>
-          <p class="text-xs text-slate-500">Publikasi warta dan kegiatan warga</p>
+          <h2 id="modal-pengumuman-title" class="font-heading text-sm font-bold text-[#181D1A] uppercase tracking-wider">Kelola Pengumuman</h2>
+          <p class="text-xs text-[#525C56]">Publikasi warta dan kegiatan warga</p>
         </div>
-        <button id="modal-pengumuman-close" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+        <button id="modal-pengumuman-close" type="button" class="w-9 h-9 rounded-lg bg-[#F8F9F7] border border-[#E2E6E1] hover:bg-[#EFF2EE] text-[#181D1A] flex items-center justify-center cursor-pointer">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -724,14 +689,14 @@
         <input type="hidden" id="pengumuman-edit-id" value="">
 
         <div>
-          <label for="peng-input-judul" class="block font-semibold text-slate-700 mb-1">Judul Pengumuman <span class="text-rose-600">*</span></label>
-          <input type="text" id="peng-input-judul" required placeholder="Judul warta..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-600 font-bold text-slate-900">
+          <label for="peng-input-judul" class="block font-semibold text-[#181D1A] mb-1.5">Judul Pengumuman <span class="text-[#D96B27]">*</span></label>
+          <input type="text" id="peng-input-judul" required placeholder="Judul warta..." class="civic-input px-3.5 py-2.5 text-sm font-semibold">
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label for="peng-input-kategori" class="block font-semibold text-slate-700 mb-1">Kategori <span class="text-rose-600">*</span></label>
-            <select id="peng-input-kategori" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-600 bg-white">
+            <label for="peng-input-kategori" class="block font-semibold text-[#181D1A] mb-1.5">Kategori <span class="text-[#D96B27]">*</span></label>
+            <select id="peng-input-kategori" required class="civic-input px-3.5 py-2.5 text-sm">
               <option value="Kebersihan & Kesehatan">Kebersihan & Kesehatan</option>
               <option value="Kesehatan">Kesehatan / Posyandu</option>
               <option value="Keamanan">Keamanan & Ketertiban</option>
@@ -740,8 +705,8 @@
             </select>
           </div>
           <div>
-            <label for="peng-input-prioritas" class="block font-semibold text-slate-700 mb-1">Tingkat Urgensi</label>
-            <select id="peng-input-prioritas" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-600 bg-white">
+            <label for="peng-input-prioritas" class="block font-semibold text-[#181D1A] mb-1.5">Tingkat Urgensi</label>
+            <select id="peng-input-prioritas" class="civic-input px-3.5 py-2.5 text-sm">
               <option value="Rutin">Biasa / Rutin</option>
               <option value="Penting">Penting</option>
               <option value="Informasi">Informasi Warga</option>
@@ -751,35 +716,35 @@
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label for="peng-input-tanggal" class="block font-semibold text-slate-700 mb-1">Tanggal <span class="text-rose-600">*</span></label>
-            <input type="text" id="peng-input-tanggal" required placeholder="Contoh: 29 November 2026" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-600">
+            <label for="peng-input-tanggal" class="block font-semibold text-[#181D1A] mb-1.5">Tanggal <span class="text-[#D96B27]">*</span></label>
+            <input type="text" id="peng-input-tanggal" required placeholder="Contoh: 29 November 2026" class="civic-input px-3.5 py-2.5 text-sm">
           </div>
           <div>
-            <label for="peng-input-waktu" class="block font-semibold text-slate-700 mb-1">Waktu</label>
-            <input type="text" id="peng-input-waktu" placeholder="07.00 WIB - Selesai" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-600">
+            <label for="peng-input-waktu" class="block font-semibold text-[#181D1A] mb-1.5">Waktu</label>
+            <input type="text" id="peng-input-waktu" placeholder="07.00 WIB - Selesai" class="civic-input px-3.5 py-2.5 text-sm">
           </div>
         </div>
 
         <div>
-          <label for="peng-input-lokasi" class="block font-semibold text-slate-700 mb-1">Lokasi Pelaksanaan</label>
-          <input type="text" id="peng-input-lokasi" placeholder="Balai Warga RT 04" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-600">
+          <label for="peng-input-lokasi" class="block font-semibold text-[#181D1A] mb-1.5">Lokasi Pelaksanaan</label>
+          <input type="text" id="peng-input-lokasi" placeholder="Balai Warga RT 04" class="civic-input px-3.5 py-2.5 text-sm">
         </div>
 
         <div>
-          <label for="peng-input-ringkasan" class="block font-semibold text-slate-700 mb-1">Ringkasan Pratinjau <span class="text-rose-600">*</span></label>
-          <textarea id="peng-input-ringkasan" rows="2" required placeholder="Ringkasan singkat untuk tampilan kartu..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-600"></textarea>
+          <label for="peng-input-ringkasan" class="block font-semibold text-[#181D1A] mb-1.5">Ringkasan Pratinjau <span class="text-[#D96B27]">*</span></label>
+          <textarea id="peng-input-ringkasan" rows="2" required placeholder="Ringkasan singkat untuk tampilan kartu..." class="civic-input px-3.5 py-2.5 text-sm"></textarea>
         </div>
 
         <div>
-          <label for="peng-input-lengkap" class="block font-semibold text-slate-700 mb-1">Isi Lengkap Warta</label>
-          <textarea id="peng-input-lengkap" rows="4" placeholder="Uraian detail pengumuman..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-600"></textarea>
+          <label for="peng-input-lengkap" class="block font-semibold text-[#181D1A] mb-1.5">Isi Lengkap Warta</label>
+          <textarea id="peng-input-lengkap" rows="4" placeholder="Uraian detail pengumuman..." class="civic-input px-3.5 py-2.5 text-sm"></textarea>
         </div>
 
-        <div class="pt-3 border-t border-slate-200 flex items-center justify-end gap-2.5">
-          <button id="btn-cancel-pengumuman" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">
+        <div class="pt-3 border-t border-[#E2E6E1] flex items-center justify-end gap-2.5">
+          <button id="btn-cancel-pengumuman" type="button" class="btn-civic-secondary text-xs">
             Batal
           </button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl btn-fresh-primary text-xs font-bold">
+          <button type="submit" class="btn-civic-primary text-xs">
             Simpan Pengumuman
           </button>
         </div>
@@ -790,14 +755,14 @@
   <!-- ========================================================================= -->
   <!-- MODAL: FORM CRUD PENGURUS RT -->
   <!-- ========================================================================= -->
-  <div id="modal-pengurus-form" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs modal-backdrop" role="dialog" aria-modal="true">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 modal-content shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between pb-4 border-b border-slate-200 mb-5">
+  <div id="modal-pengurus-form" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#181D1A]/60 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="bg-white max-w-lg w-full p-6 sm:p-7 modal-content max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-[#E2E6E1] mb-5">
         <div>
-          <h2 id="modal-pengurus-title" class="text-sm font-bold text-slate-900 uppercase tracking-wider">Kelola Data Pengurus RT</h2>
-          <p class="text-xs text-slate-500">Ubah nama, nomor WhatsApp, jabatan, dan tanggung jawab</p>
+          <h2 id="modal-pengurus-title" class="font-heading text-sm font-bold text-[#181D1A] uppercase tracking-wider">Kelola Data Pengurus RT</h2>
+          <p class="text-xs text-[#525C56]">Ubah nama, nomor WhatsApp, jabatan, dan tanggung jawab</p>
         </div>
-        <button id="modal-pengurus-close" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+        <button id="modal-pengurus-close" type="button" class="w-9 h-9 rounded-lg bg-[#F8F9F7] border border-[#E2E6E1] hover:bg-[#EFF2EE] text-[#181D1A] flex items-center justify-center cursor-pointer">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -807,8 +772,8 @@
         <input type="hidden" id="pengurus-edit-id" value="">
 
         <div>
-          <label for="pengurus-input-tipe" class="block font-semibold text-slate-700 mb-1">Kategori Kepengurusan <span class="text-rose-600">*</span></label>
-          <select id="pengurus-input-tipe" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-600 bg-white font-semibold">
+          <label for="pengurus-input-tipe" class="block font-semibold text-[#181D1A] mb-1.5">Kategori Kepengurusan <span class="text-[#D96B27]">*</span></label>
+          <select id="pengurus-input-tipe" class="civic-input px-3.5 py-2.5 text-sm font-semibold">
             <option value="pengurusInti">Pengurus Inti (Ketua / Sekretaris / Bendahara)</option>
             <option value="penasehat">Dewan Penasehat RT</option>
             <option value="seksiKerja">Seksi Bidang Kerja (Kepemudaan, Lingkungan, Sosial, Humas)</option>
@@ -817,45 +782,45 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="pengurus-input-nama" class="block font-semibold text-slate-700 mb-1">Nama Lengkap & Gelar <span class="text-rose-600">*</span></label>
-            <input type="text" id="pengurus-input-nama" required placeholder="Contoh: Agus Cholif" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-600 font-bold text-slate-900">
+            <label for="pengurus-input-nama" class="block font-semibold text-[#181D1A] mb-1.5">Nama Lengkap & Gelar <span class="text-[#D96B27]">*</span></label>
+            <input type="text" id="pengurus-input-nama" required placeholder="Contoh: Agus Cholif" class="civic-input px-3.5 py-2.5 text-sm font-semibold">
           </div>
           <div>
-            <label for="pengurus-input-jabatan" class="block font-semibold text-slate-700 mb-1">Jabatan / Seksi <span class="text-rose-600">*</span></label>
-            <input type="text" id="pengurus-input-jabatan" required placeholder="Contoh: Ketua RT" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-600">
+            <label for="pengurus-input-jabatan" class="block font-semibold text-[#181D1A] mb-1.5">Jabatan / Seksi <span class="text-[#D96B27]">*</span></label>
+            <input type="text" id="pengurus-input-jabatan" required placeholder="Contoh: Ketua RT" class="civic-input px-3.5 py-2.5 text-sm">
           </div>
         </div>
 
         <div id="wrapper-pengurus-wa">
-          <label for="pengurus-input-wa" class="block font-semibold text-slate-700 mb-1">Nomor WhatsApp (Diawali 62)</label>
-          <input type="tel" id="pengurus-input-wa" placeholder="Contoh: 628123456789" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-600 font-mono">
-          <p class="text-[11px] text-slate-500 mt-1">Gunakan format internasional tanpa tanda plus atau spasi (contoh: 6281299998888).</p>
+          <label for="pengurus-input-wa" class="block font-semibold text-[#181D1A] mb-1.5">Nomor WhatsApp (Diawali 62)</label>
+          <input type="tel" id="pengurus-input-wa" placeholder="Contoh: 628123456789" class="civic-input px-3.5 py-2.5 text-sm font-mono">
+          <p class="text-[11px] text-[#525C56] mt-1">Gunakan format internasional tanpa tanda plus atau spasi (contoh: 6281299998888).</p>
         </div>
 
         <div id="wrapper-pengurus-tugas">
-          <label for="pengurus-input-tugas" class="block font-semibold text-slate-700 mb-1">Tugas Pokok / Keterangan</label>
-          <textarea id="pengurus-input-tugas" rows="3" placeholder="Uraian tanggung jawab dan tugas kepengurusan..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-600"></textarea>
+          <label for="pengurus-input-tugas" class="block font-semibold text-[#181D1A] mb-1.5">Tugas Pokok / Keterangan</label>
+          <textarea id="pengurus-input-tugas" rows="3" placeholder="Uraian tanggung jawab dan tugas kepengurusan..." class="civic-input px-3.5 py-2.5 text-sm"></textarea>
         </div>
 
         <div id="wrapper-pengurus-subbidang" class="hidden">
-          <label for="pengurus-input-subbidang" class="block font-semibold text-slate-700 mb-1">Ruang Lingkup Sub-Bidang (1 baris per sub-bidang)</label>
-          <textarea id="pengurus-input-subbidang" rows="3" placeholder="keamanan&#10;sarana & prasarana&#10;perawatan aset" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-600 font-mono text-[11px]"></textarea>
+          <label for="pengurus-input-subbidang" class="block font-semibold text-[#181D1A] mb-1.5">Ruang Lingkup Sub-Bidang (1 baris per sub-bidang)</label>
+          <textarea id="pengurus-input-subbidang" rows="3" placeholder="keamanan&#10;sarana & prasarana&#10;perawatan aset" class="civic-input px-3.5 py-2.5 font-mono text-xs"></textarea>
         </div>
 
         <div id="wrapper-pengurus-blok" class="hidden">
-          <label for="pengurus-input-blok" class="block font-semibold text-slate-700 mb-1">Perwakilan Koordinator Blok (Format: Nama Blok: Nama Orang, 1 baris per blok)</label>
-          <textarea id="pengurus-input-blok" rows="4" placeholder="Blok P: Hj Diah&#10;Blok Q: Reni&#10;Blok R: Eva&#10;Blok S: Ami&#10;Blok Al-Hikmah 1: Evi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-600 font-mono text-[11px]"></textarea>
+          <label for="pengurus-input-blok" class="block font-semibold text-[#181D1A] mb-1.5">Perwakilan Koordinator Blok (Format: Nama Blok: Nama Orang, 1 baris per blok)</label>
+          <textarea id="pengurus-input-blok" rows="4" placeholder="Blok P: Hj Diah&#10;Blok Q: Reni&#10;Blok R: Eva&#10;Blok S: Ami&#10;Blok Al-Hikmah 1: Evi" class="civic-input px-3.5 py-2.5 font-mono text-xs"></textarea>
         </div>
 
-        <div class="pt-3 border-t border-slate-200 flex items-center justify-between">
-          <button id="btn-hapus-pengurus" type="button" class="hidden px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold text-xs cursor-pointer">
+        <div class="pt-3 border-t border-[#E2E6E1] flex items-center justify-between gap-2">
+          <button id="btn-hapus-pengurus" type="button" class="hidden min-h-[44px] px-4 py-2 rounded-lg bg-[#FDF3EC] hover:bg-[#FCE5D6] text-[#9C430E] border border-[#F2CBB2] font-semibold text-xs cursor-pointer">
             Hapus Pengurus Ini
           </button>
           <div class="flex items-center gap-2.5 ml-auto">
-            <button id="btn-cancel-pengurus" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold cursor-pointer">
+            <button id="btn-cancel-pengurus" type="button" class="btn-civic-secondary text-xs">
               Batal
             </button>
-            <button type="submit" class="px-5 py-2.5 rounded-xl btn-fresh-primary text-xs font-bold cursor-pointer">
+            <button type="submit" class="btn-civic-primary text-xs">
               Simpan Perubahan
             </button>
           </div>
@@ -867,36 +832,36 @@
   <!-- ========================================================================= -->
   <!-- MODAL: SINKRONISASI DATA.JS UNTUK GITHUB PAGES -->
   <!-- ========================================================================= -->
-  <div id="modal-sync-data" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs modal-backdrop" role="dialog" aria-modal="true">
-    <div class="bg-white rounded-2xl max-w-xl w-full p-6 sm:p-7 modal-content shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between pb-4 border-b border-slate-200 mb-4">
+  <div id="modal-sync-data" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#181D1A]/60 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="bg-white max-w-xl w-full p-6 sm:p-7 modal-content max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-[#E2E6E1] mb-4">
         <div>
-          <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Perbarui Data ke GitHub Pages</h2>
-          <p class="text-xs text-slate-500">Agar perubahan warta pengumuman & pengurus tampil ke semua warga</p>
+          <h2 class="font-heading text-sm font-bold text-[#181D1A] uppercase tracking-wider">Perbarui Data ke GitHub Pages</h2>
+          <p class="text-xs text-[#525C56]">Agar perubahan warta pengumuman & pengurus tampil ke semua warga</p>
         </div>
-        <button id="modal-sync-close" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+        <button id="modal-sync-close" type="button" class="w-9 h-9 rounded-lg bg-[#F8F9F7] border border-[#E2E6E1] hover:bg-[#EFF2EE] text-[#181D1A] flex items-center justify-center cursor-pointer">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <div class="space-y-3.5 text-xs text-slate-600">
+      <div class="space-y-4 text-xs text-[#525C56]">
         <p>Perubahan yang baru saja Anda buat telah aktif di browser ini. Untuk memperbarui website publik di GitHub Pages:</p>
-        <ol class="list-decimal list-inside space-y-1.5 bg-emerald-50 p-4 rounded-xl border border-emerald-100 font-medium text-slate-800">
+        <ol class="list-decimal list-inside space-y-1.5 bg-[#F8F9F7] p-4 rounded-lg border border-[#E2E6E1] font-medium text-[#181D1A]">
           <li>Klik <strong>"Unduh data.js Terbaru"</strong> di bawah.</li>
-          <li>Ganti file <code class="bg-white px-2 py-0.5 border border-slate-200 rounded font-mono">data.js</code> lama di repository GitHub Anda dengan file ini.</li>
+          <li>Ganti file <code class="bg-white px-2 py-0.5 border border-[#E2E6E1] rounded font-mono">data.js</code> lama di repository GitHub Anda dengan file ini.</li>
           <li>Website seluruh warga akan ter-update otomatis dalam 1 menit.</li>
         </ol>
 
         <div>
-          <label class="block font-semibold text-slate-700 mb-1.5">Pratinjau Kode data.js:</label>
-          <textarea id="sync-code-preview" readonly rows="6" class="w-full p-3.5 font-mono text-[11px] bg-slate-900 text-slate-200 rounded-xl border border-slate-800 focus:outline-none"></textarea>
+          <label class="block font-semibold text-[#181D1A] mb-1.5">Pratinjau Kode data.js:</label>
+          <textarea id="sync-code-preview" readonly rows="6" class="w-full p-3.5 font-mono text-[11px] bg-[#181D1A] text-[#E2E6E1] rounded-lg border border-[#2A322D] focus:outline-none"></textarea>
         </div>
 
-        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-200">
-          <button id="btn-copy-data-js" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold">
+        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-[#E2E6E1]">
+          <button id="btn-copy-data-js" type="button" class="btn-civic-secondary text-xs">
             Salin Kode
           </button>
-          <button id="btn-download-data-js" type="button" class="px-5 py-2.5 rounded-xl btn-fresh-primary text-xs font-bold">
+          <button id="btn-download-data-js" type="button" class="btn-civic-primary text-xs">
             Unduh data.js Terbaru
           </button>
         </div>
@@ -907,27 +872,27 @@
   <!-- ========================================================================= -->
   <!-- BILAH KONTROL PENGURUS (STICKY TOOLBAR) -->
   <!-- ========================================================================= -->
-  <div id="admin-toolbar" class="admin-only hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-900 text-white border-t border-slate-800 py-3 px-4 shadow-2xl">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+  <div id="admin-toolbar" class="admin-only hidden fixed bottom-4 left-4 right-4 max-w-4xl mx-auto z-40 bg-[#181D1A] text-white border border-[#2F3933] rounded-xl py-2.5 px-4 shadow-lg">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs">
       <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-        <span class="font-bold">Mode Pengurus RT Aktif</span>
-        <span class="text-slate-400 hidden sm:inline">• Kelola Pengumuman & Pengurus RT</span>
+        <span class="w-2 h-2 rounded-full bg-[#4ADE80]"></span>
+        <span class="font-heading font-bold">Mode Pengurus RT</span>
+        <span class="text-[#A8B2AC] hidden md:inline">• Kelola Warta & Pengurus</span>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="toolbar-btn-kelola-pengurus" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-emerald-950 text-slate-200 hover:text-emerald-300 font-medium transition-colors cursor-pointer border border-slate-700">
+      <div class="flex flex-wrap items-center justify-center gap-1.5">
+        <button id="toolbar-btn-kelola-pengurus" type="button" class="min-h-[36px] px-3 py-1.5 rounded-lg bg-[#252C28] hover:bg-[#14452F] text-[#E2E6E1] hover:text-white font-medium transition-colors cursor-pointer border border-[#38423C]">
           + Pengurus
         </button>
-        <button id="toolbar-btn-tambah-pengumuman" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-emerald-950 text-slate-200 hover:text-emerald-300 font-medium transition-colors cursor-pointer border border-slate-700">
+        <button id="toolbar-btn-tambah-pengumuman" type="button" class="min-h-[36px] px-3 py-1.5 rounded-lg bg-[#252C28] hover:bg-[#14452F] text-[#E2E6E1] hover:text-white font-medium transition-colors cursor-pointer border border-[#38423C]">
           + Pengumuman
         </button>
-        <button id="toolbar-btn-sync-data" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-emerald-950 text-slate-200 hover:text-emerald-300 font-medium transition-colors cursor-pointer border border-slate-700" title="Simpan ke GitHub">
-          Sinkron ke GitHub
+        <button id="toolbar-btn-sync-data" type="button" class="min-h-[36px] px-3 py-1.5 rounded-lg bg-[#14452F] hover:bg-[#1B5B3E] text-white font-semibold transition-colors cursor-pointer" title="Simpan ke GitHub">
+          Sinkron GitHub
         </button>
-        <button id="toolbar-btn-reset-data" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors cursor-pointer border border-slate-700" title="Reset ke data awal">
+        <button id="toolbar-btn-reset-data" type="button" class="min-h-[36px] px-3 py-1.5 rounded-lg bg-[#252C28] hover:bg-[#313A35] text-[#A8B2AC] font-medium transition-colors cursor-pointer border border-[#38423C]" title="Reset ke data awal">
           Reset
         </button>
-        <button id="toolbar-btn-logout" class="px-3.5 py-2 rounded-xl bg-rose-900 hover:bg-rose-800 text-white font-bold transition-colors cursor-pointer">
+        <button id="toolbar-btn-logout" type="button" class="min-h-[36px] px-3 py-1.5 rounded-lg bg-[#D96B27] hover:bg-[#B8561B] text-white font-bold transition-colors cursor-pointer">
           Keluar
         </button>
       </div>
@@ -935,7 +900,7 @@
   </div>
 
   <!-- TOAST NOTIFICATION CONTAINER -->
-  <div id="toast-container" class="fixed top-16 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- JAVASCRIPT LOGIC (Relative Paths) -->
   <script src="./data.js"></script>

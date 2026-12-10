@@ -19,7 +19,7 @@ window.RT_DATA = {
     provinsi: "Jawa Barat",
     kodePos: "16415",
     slogan: "Bersih, Nyaman, Religius",
-    deskripsi: "Portal warta informasi dan pelayanan warga RT 04 / RW 17 Perumahan Pondok Tirta Mandala, Kelurahan Sukamaju, Cilodong, Depok. Pusat warta agenda warga, struktur pengurus, kontak darurat, dan layanan administrasi.",
+    deskripsi: "Pusat informasi resmi, agenda kemasyarakatan, dan panduan administrasi warga RT 04 / RW 17 Pondok Tirta Mandala. Dikelola secara terbuka oleh pengurus untuk pelayanan warga yang cepat dan tertib.",
     logo: "./assets/images/logo-rt04.jpg",
     
     // Kontak WhatsApp resmi pengurus untuk form laporan warga
@@ -30,7 +30,9 @@ window.RT_DATA = {
     linkGoogleMaps: "https://maps.google.com/?q=Pondok+Tirta+Mandala+Depok",
     
     alamatSekretariat: "Balai Warga RT 04 / RW 17, Perumahan Pondok Tirta Mandala, Sukamaju, Cilodong, Depok",
-    jamPelayanan: "Senin - Sabtu: 08.00 - 21.00 WIB",
+    lokasiBalai: "Balai Warga Blok B",
+    jamPelayanan: "18.30 – 21.00 WIB",
+    jamPelayananOnline: "Senin – Sabtu: 08.00 – 21.00 WIB",
     email: "rt04rw17.sukamaju@gmail.com"
   },
 
