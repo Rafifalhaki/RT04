@@ -80,9 +80,7 @@
         
         <!-- Identitas Lembaga RT -->
         <a href="#hero" class="flex items-center gap-3.5 group">
-          <div class="p-1 rounded-lg border border-[#E2E6E1] bg-white shrink-0">
-            <img src="./assets/images/logo-rt04.jpg" alt="Logo RT 04 RW 17" class="w-10 h-10 rounded-md object-contain">
-          </div>
+          <img src="./assets/images/logo-rt04.jpg" alt="Logo RT 04 RW 17" class="w-11 h-11 rounded-lg object-contain border border-[#E2E6E1] bg-white p-1 shrink-0">
           <div>
             <span id="nav-rt-title" class="font-heading font-extrabold text-base sm:text-lg text-[#181D1A] tracking-tight leading-tight block group-hover:text-[#14452F] transition-colors">RT 04 / RW 17</span>
             <span id="nav-rt-sub" class="text-[11px] sm:text-xs text-[#525C56] font-medium leading-tight block mt-0.5">Pondok Tirta Mandala, Sukamaju, Cilodong, Depok</span>
@@ -227,9 +225,9 @@
         </div>
 
         <!-- Unified Horizontal Typographic Metric Bar -->
-        <div class="bg-white border border-[#E2E6E1] rounded-xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E6E1]">
+        <div class="bg-white border border-[#E2E6E1] rounded-xl p-3 sm:p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E6E1]">
           
-          <div class="px-6 py-5">
+          <div class="px-4 py-3">
             <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525C56] mb-1.5">Kepala Keluarga</div>
             <div class="flex items-baseline gap-2">
               <span id="stat-kk" class="font-mono text-2xl sm:text-3xl font-bold text-[#181D1A]">86</span>
@@ -237,7 +235,7 @@
             </div>
           </div>
 
-          <div class="px-6 py-5">
+          <div class="px-4 py-3">
             <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525C56] mb-1.5">Total Jiwa Warga</div>
             <div class="flex items-baseline gap-2.5 flex-wrap">
               <span id="stat-warga" class="font-mono text-2xl sm:text-3xl font-bold text-[#181D1A]">328</span>
@@ -245,7 +243,7 @@
             </div>
           </div>
 
-          <div class="px-6 py-5">
+          <div class="px-4 py-3">
             <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#525C56] mb-1.5">Layanan Surat</div>
             <div class="flex items-baseline gap-2">
               <span class="font-mono text-2xl sm:text-3xl font-bold text-[#14452F]"><span id="stat-surat-count">5</span> Jenis</span>
@@ -253,7 +251,7 @@
             </div>
           </div>
 
-          <div class="px-6 py-5">
+          <div class="px-4 py-3">
             <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#9C430E] mb-1.5 flex items-center gap-1.5">
               <span class="w-1.5 h-1.5 rounded-full bg-[#D96B27]"></span> Kegiatan Terdekat
             </div>
@@ -476,7 +474,7 @@
                 <textarea id="lapor-pesan" rows="4" required placeholder="Tuliskan keterangan detail mengenai lokasi atau hal yang ingin disampaikan..." class="civic-input px-3.5 py-2.5 text-sm resize-none"></textarea>
               </div>
 
-              <div class="text-xs text-[#525C56] leading-relaxed bg-white p-3.5 rounded-lg border border-[#E2E6E1] flex items-start gap-2.5">
+              <div class="text-xs text-[#525C56] leading-relaxed border-l-2 border-[#14452F] pl-3.5 py-1 flex items-start gap-2.5">
                 <i data-lucide="shield-check" class="w-4 h-4 text-[#14452F] shrink-0 mt-0.5"></i>
                 <span>Privasi terjaga: data formulir tidak disimpan di server luar dan langsung diteruskan melalui aplikasi WhatsApp Anda.</span>
               </div>
@@ -504,9 +502,7 @@
         <!-- Kolom 1: Identitas -->
         <div class="md:col-span-5">
           <div class="flex items-center gap-3 mb-4">
-            <div class="p-1 rounded-lg bg-white shrink-0">
-              <img src="./assets/images/logo-rt04.jpg" alt="Logo RT 04 RW 17" class="w-9 h-9 rounded object-contain">
-            </div>
+            <img src="./assets/images/logo-rt04.jpg" alt="Logo RT 04 RW 17" class="w-10 h-10 rounded-lg object-contain bg-white p-1 shrink-0">
             <div>
               <span id="footer-rt-title" class="font-heading font-extrabold text-base text-white block">RT 04 / RW 17</span>
               <span id="footer-rt-sub" class="text-xs text-[#A8B2AC]">Pondok Tirta Mandala, Kel. Sukamaju, Kec. Cilodong, Depok</span>
@@ -578,37 +574,35 @@
   <!-- MODAL DETAIL PENGUMUMAN -->
   <!-- ========================================================================= -->
   <div id="pengumuman-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#181D1A]/60 modal-backdrop" role="dialog" aria-modal="true">
-    <div class="bg-white max-w-lg w-full max-h-[90vh] overflow-y-auto modal-content">
-      <div class="p-6 sm:p-7">
-        <div class="flex items-center justify-between pb-4 border-b border-[#E2E6E1] mb-5">
-          <div class="flex items-center gap-2.5 flex-wrap">
-            <span id="modal-category" class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-[#EEF4F0] text-[#14452F] border border-[#C8DCD0]">
-              Kategori
-            </span>
-            <span class="font-mono text-xs text-[#525C56]">• <span id="modal-date">-</span></span>
-          </div>
-          <button id="modal-close-btn" type="button" class="w-9 h-9 rounded-lg bg-[#F8F9F7] border border-[#E2E6E1] hover:bg-[#EFF2EE] text-[#181D1A] flex items-center justify-center transition-colors cursor-pointer">
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
+    <div class="bg-white max-w-lg w-full p-6 sm:p-7 max-h-[90vh] overflow-y-auto modal-content">
+      <div class="flex items-center justify-between pb-4 border-b border-[#E2E6E1] mb-5">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span id="modal-category" class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-[#EEF4F0] text-[#14452F] border border-[#C8DCD0]">
+            Kategori
+          </span>
+          <span class="font-mono text-xs text-[#525C56]">• <span id="modal-date">-</span></span>
         </div>
+        <button id="modal-close-btn" type="button" class="w-9 h-9 rounded-lg bg-[#F8F9F7] border border-[#E2E6E1] hover:bg-[#EFF2EE] text-[#181D1A] flex items-center justify-center transition-colors cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
 
-        <h2 id="modal-title" class="font-heading text-xl font-bold text-[#181D1A] mb-3.5 leading-snug">Judul Pengumuman</h2>
-        
-        <div class="flex items-center gap-2 text-xs text-[#181D1A] bg-[#F8F9F7] px-4 py-2.5 rounded-lg mb-5 border border-[#E2E6E1]">
-          <i data-lucide="map-pin" class="w-4 h-4 text-[#14452F] shrink-0"></i>
-          <span>Lokasi: <strong id="modal-location" class="text-[#181D1A]">-</strong></span>
-        </div>
+      <h2 id="modal-title" class="font-heading text-xl font-bold text-[#181D1A] mb-3.5 leading-snug">Judul Pengumuman</h2>
+      
+      <div class="flex items-center gap-2 text-xs text-[#181D1A] border-l-2 border-[#14452F] pl-3.5 py-1.5 mb-5">
+        <i data-lucide="map-pin" class="w-4 h-4 text-[#14452F] shrink-0"></i>
+        <span>Lokasi: <strong id="modal-location" class="text-[#181D1A]">-</strong></span>
+      </div>
 
-        <div id="modal-body-text" class="text-sm text-[#525C56] leading-relaxed space-y-3"></div>
+      <div id="modal-body-text" class="text-sm text-[#525C56] leading-relaxed space-y-3"></div>
 
-        <div class="mt-6 pt-5 border-t border-[#E2E6E1] flex items-center justify-end gap-3">
-          <button id="modal-close-btn-bottom" type="button" class="btn-civic-secondary text-xs">
-            Tutup
-          </button>
-          <a id="modal-share-wa" href="#" target="_blank" rel="noopener" class="btn-civic-primary text-xs">
-            <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Bagikan ke Grup WA
-          </a>
-        </div>
+      <div class="mt-6 pt-5 border-t border-[#E2E6E1] flex items-center justify-end gap-3">
+        <button id="modal-close-btn-bottom" type="button" class="btn-civic-secondary text-xs">
+          Tutup
+        </button>
+        <a id="modal-share-wa" href="#" target="_blank" rel="noopener" class="btn-civic-primary text-xs">
+          <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Bagikan ke Grup WA
+        </a>
       </div>
     </div>
   </div>
@@ -648,13 +642,11 @@
           Username atau kata sandi tidak sesuai.
         </div>
 
-        <div class="text-[11px] text-[#525C56] bg-[#F8F9F7] p-3.5 rounded-lg border border-[#E2E6E1] leading-relaxed">
-          <div class="flex items-start gap-2">
-            <i data-lucide="shield-alert" class="w-4 h-4 text-[#14452F] shrink-0 mt-0.5"></i>
-            <div>
-              <strong class="text-[#181D1A] font-semibold block mb-0.5">Area Terbatas Pengurus RT</strong>
-              Warga umum dapat mengakses seluruh warta pengumuman, kontak darurat, dan layanan warga tanpa perlu login.
-            </div>
+        <div class="text-[11px] text-[#525C56] border-l-2 border-[#14452F] pl-3.5 py-1 leading-relaxed flex items-start gap-2">
+          <i data-lucide="shield-alert" class="w-4 h-4 text-[#14452F] shrink-0 mt-0.5"></i>
+          <div>
+            <strong class="text-[#181D1A] font-semibold block mb-0.5">Area Terbatas Pengurus RT</strong>
+            Warga umum dapat mengakses seluruh warta pengumuman, kontak darurat, dan layanan warga tanpa perlu login.
           </div>
         </div>
 

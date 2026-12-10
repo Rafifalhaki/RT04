@@ -37,6 +37,22 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+:where(body) {
+  font-size: 1rem;
+}
+
+:where(h1) {
+  font-size: 3rem;
+}
+
+:where(h2) {
+  font-size: 2rem;
+}
+
+:where(h3) {
+  font-size: 1.25rem;
+}
+
 h1, h2, h3, h4, .font-heading {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   letter-spacing: -0.02em;
@@ -78,6 +94,7 @@ h1, h2, h3, h4, .font-heading {
   background-color: var(--surface-white);
   border: 1px solid var(--border-hairline);
   border-radius: 14px;
+  padding: 1.5rem;
   transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
 }
 
@@ -236,6 +253,7 @@ h1, h2, h3, h4, .font-heading {
 .modal-content {
   transform: scale(0.97);
   border-radius: 16px;
+  padding: 1.5rem;
   transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   border: 1px solid var(--border-hairline);
   box-shadow: 0 20px 44px -12px rgba(24, 29, 26, 0.18);
