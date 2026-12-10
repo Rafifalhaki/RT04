@@ -1,6 +1,6 @@
-# Website Profil & Portal Informasi Digital RT (Rukun Tetangga)
+# Portal Warta & Pelayanan Warga RT 04 / RW 17
 
-Website profil dan transparansi informasi warga RT yang modern, mobile-first, bersih, dan **100% kompatibel di-hosting secara gratis di GitHub Pages** tanpa butuh backend server atau database.
+Portal warta informasi dan pelayanan digital warga RT yang modern, mobile-first, bersih, dan **100% kompatibel di-hosting secara gratis di GitHub Pages** tanpa butuh backend server atau database.
 
 ---
 
@@ -10,7 +10,7 @@ Website profil dan transparansi informasi warga RT yang modern, mobile-first, be
 rt-digital/
 ├── index.html        # Halaman utama (Single Page Application / SPA)
 ├── style.css         # Styling kustom tambahan & print styles
-├── app.js            # Logika interaktif, filter kas, Chart.js, & WhatsApp form
+├── app.js            # Logika interaktif, pengumuman, layanan surat, & WhatsApp form
 ├── data.js           # SATU-SATUNYA file untuk mengubah data warga & konten RT
 ├── README.md         # Panduan penggunaan & deployment
 └── assets/
@@ -25,7 +25,7 @@ Website ini adalah **Static Site murni**, tidak memerlukan instalasi Node.js, PH
 
 1. **Buat Repository Baru di GitHub**:
    - Masuk ke akun GitHub Anda, klik **New Repository**.
-   - Beri nama repository (contoh: `portal-rt05`).
+   - Beri nama repository (contoh: `portal-rt04`).
    - Pilih **Public**.
 
 2. **Upload / Push File ke Repository**:
@@ -36,7 +36,7 @@ Website ini adalah **Static Site murni**, tidak memerlukan instalasi Node.js, PH
      git add .
      git commit -m "Inisialisasi website RT digital"
      git branch -M main
-     git remote add origin https://github.com/USERNAME/portal-rt05.git
+     git remote add origin https://github.com/USERNAME/portal-rt04.git
      git push -u origin main
      ```
 
@@ -46,7 +46,7 @@ Website ini adalah **Static Site murni**, tidak memerlukan instalasi Node.js, PH
    - Pada bagian **Build and deployment** > **Source**, pilih **Deploy from a branch**.
    - Pilih Branch: **main** dan folder: **/(root)**, lalu klik **Save**.
    - Tunggu 1–2 menit, link website RT Anda akan langsung aktif di:
-     `https://USERNAME.github.io/portal-rt05/`
+     `https://USERNAME.github.io/portal-rt04/`
 
 ---
 
@@ -58,32 +58,19 @@ Pengurus RT hanya perlu membuka dan mengedit file **`data.js`** menggunakan teks
    Cari bagian `info`:
    ```javascript
    info: {
-     namaRT: "RT 05",
-     namaRW: "RW 03",
+     namaRT: "RT 04",
+     namaRW: "RW 17",
      kelurahan: "Sukamaju",
      noWhatsAppLaporan: "6281234567890", // Ganti ke nomor WA Ketua RT
      ...
    }
    ```
 
-2. **Menambah / Mengubah Transaksi Kas RT:**
-   Cari bagian `keuangan.transaksi`:
-   ```javascript
-   {
-     id: "TRX-12",
-     tanggal: "2026-11-25",
-     bulan: "2026-11",
-     keterangan: "Iuran Warga Tambahan",
-     kategori: "Iuran Warga",
-     jenis: "masuk", // atau "keluar"
-     nominal: 500000,
-     bukti: "Kwitansi"
-   }
-   ```
-   *Saldo total dan grafik akan dikalkulasi secara otomatis tanpa perlu dihitung manual.*
+2. **Memperbarui Pengumuman & Agenda Kegiatan:**
+   Cari bagian `pengumuman` dan edit judul, tanggal, kategori, serta isi pengumuman. Pengurus juga bisa login ke mode admin di portal lalu menggunakan tombol sinkronisasi 1-klik untuk mengunduh `data.js` terbaru.
 
-3. **Memperbarui Pengumuman Kegiatan:**
-   Cari bagian `pengumuman` dan edit judul, tanggal, serta isi pengumuman.
+3. **Memperbarui Struktur Pengurus & Koordinator Blok:**
+   Cari bagian `penasehat`, `pengurusInti`, atau `seksiKerja` untuk memperbarui nama, jabatan, dan nomor WhatsApp pengurus.
 
 4. **Kontak Darurat Lingkungan:**
    Cari bagian `kontakDarurat` untuk memperbarui nomor telepon darurat polsek, babinsa, damkar, atau ambulans.
@@ -92,8 +79,9 @@ Pengurus RT hanya perlu membuka dan mengedit file **`data.js`** menggunakan teks
 
 ## ✨ Fitur Unggulan
 
-- **Desain Fresh, Modern & Ramah Warga:** Visual bernuansa hijau asri, modern, segar, tidak kaku/minimalis, dan nyaman dibuka dari ponsel.
-- **Transparansi Kas Real-Time:** Filter per bulan, pencarian transaksi, visualisasi grafik Chart.js, serta tombol **Export ke CSV/Excel**.
+- **Desain Fresh, Modern & Ramah Warga:** Visual bernuansa hijau asri, modern, segar, dan nyaman dibuka dari ponsel.
+- **Papan Warta & Agenda Warga:** Filter kategori pengumuman (Kerja Bakti, Posyandu, Keamanan, Administrasi) dengan modal detail dan tombol bagikan ke WhatsApp.
+- **Panduan Layanan Surat Pengantar:** Daftar syarat berkas surat domisili, KTP/KK, SKTM, nikah, dan kelahiran/kematian lengkap dengan pengajuan via WhatsApp.
 - **Kontak Darurat Cepat:** Akses instan nomor darurat kepolisian, ambulans, dan pos damkar hanya dengan sekali klik.
 - **Form Pengaduan Otomatis WhatsApp:** Laporan warga otomatis diformat rapi dan membuka aplikasi WhatsApp Ketua RT tanpa server backend.
 - **Aman & Privasi Terjaga:** Tidak ada risiko kebocoran database karena 100% Client-Side.

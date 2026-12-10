@@ -255,19 +255,6 @@ body {
   transform: rotate(180deg);
 }
 
-/* Status Table Modern */
-.ledger-table th {
-  letter-spacing: 0.04em;
-}
-
-.ledger-table tr {
-  transition: background-color 0.14s ease;
-}
-
-.ledger-table tbody tr:hover {
-  background-color: #f0fdf4;
-}
-
 /* Focus styles for clean accessibility */
 input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible {
   outline: none;

@@ -1,6 +1,6 @@
 /**
  * ==============================================================================
- * DATA KONFIGURASI RESMI PORTAL DIGITAL RT 04 / RW 17
+ * DATA KONFIGURASI RESMI PORTAL WARTA PELAYANAN RT 04 / RW 17
  * PERUMAHAN PONDOK TIRTA MANDALA, SUKAMAJU, CILODONG, KOTA DEPOK
  * ==============================================================================
  * Slogan: "Bersih, Nyaman, Religius"
@@ -19,7 +19,7 @@ window.RT_DATA = {
     provinsi: "Jawa Barat",
     kodePos: "16415",
     slogan: "Bersih, Nyaman, Religius",
-    deskripsi: "Portal informasi resmi dan pelayanan warga RT 04 / RW 17 Perumahan Pondok Tirta Mandala, Kelurahan Sukamaju, Cilodong, Depok. Wadah transparansi kas, agenda warga, kontak darurat, dan layanan administrasi.",
+    deskripsi: "Portal warta informasi dan pelayanan warga RT 04 / RW 17 Perumahan Pondok Tirta Mandala, Kelurahan Sukamaju, Cilodong, Depok. Pusat warta agenda warga, struktur pengurus, kontak darurat, dan layanan administrasi.",
     logo: "./assets/images/logo-rt04.jpg",
     
     // Kontak WhatsApp resmi pengurus untuk form laporan warga
@@ -52,7 +52,7 @@ window.RT_DATA = {
       "Menciptakan lingkungan perumahan yang bersih, asri, dan terawat melalui pengelolaan sampah dan sarana prasarana yang baik.",
       "Menjamin rasa aman dan nyaman bagi seluruh keluarga warga melalui koordinasi keamanan lingkungan yang terpadu.",
       "Meningkatkan kerukunan, toleransi, dan kegiatan keagamaan serta sosial kemasyarakatan antar warga.",
-      "Mewujudkan sistem administrasi dan pengelolaan keuangan kas RT yang terbuka, transparan, dan dapat diakses setiap saat.",
+      "Mewujudkan sistem administrasi, warta informasi, dan pelayanan warga yang terbuka, cepat, dan dapat diakses setiap saat.",
       "Memberdayakan potensi kepemudaan dalam bidang olahraga, pendidikan, dan kreativitas lingkungan."
     ]
   },
@@ -85,7 +85,7 @@ window.RT_DATA = {
       nama: "Kawanto Wahyu P",
       jabatan: "Bendahara RT 04",
       whatsapp: "6281234567892",
-      tugas: "Pencatatan kas iuran bulanan warga, pembukuan kas umum (BKU), dan transparansi laporan keuangan."
+      tugas: "Pengelolaan administrasi iuran warga, penganggaran kegiatan lingkungan, dan pelaporan pertanggungjawaban pengurus."
     }
   ],
 
@@ -142,119 +142,7 @@ window.RT_DATA = {
     }
   ],
 
-  // 7. TRANSPARANSI BUKU KAS UMUM
-  keuangan: {
-    saldoAwalTahun: 8500000,
-    grafikBulanan: {
-      labels: ["Juni", "Juli", "Agustus", "September", "Oktober", "November"],
-      pemasukan: [3200000, 3450000, 4800000, 3300000, 3600000, 4150000],
-      pengeluaran: [2100000, 2400000, 3950000, 2200000, 2550000, 2180000]
-    },
-    transaksi: [
-      {
-        id: "TRX-01",
-        tanggal: "2026-11-23",
-        bulan: "2026-11",
-        keterangan: "Iuran Warga Periode November (Blok P & Q)",
-        kategori: "Iuran Warga",
-        jenis: "masuk",
-        nominal: 1850000,
-        bukti: "Kwitansi Kolektif"
-      },
-      {
-        id: "TRX-02",
-        tanggal: "2026-11-20",
-        bulan: "2026-11",
-        keterangan: "Pembelian Solar & Bahan Fogging Nyamuk DBD",
-        kategori: "Kesehatan",
-        jenis: "keluar",
-        nominal: 280000,
-        bukti: "Nota SPBU & Obat Kimia"
-      },
-      {
-        id: "TRX-03",
-        tanggal: "2026-11-17",
-        bulan: "2026-11",
-        keterangan: "Honor Petugas Satpam Paruh Bulan November",
-        kategori: "Keamanan",
-        jenis: "keluar",
-        nominal: 1200000,
-        bukti: "Tanda Terima Honor"
-      },
-      {
-        id: "TRX-04",
-        tanggal: "2026-11-12",
-        bulan: "2026-11",
-        keterangan: "Sumbangan Sukarela Warga (Bpk. Handoko)",
-        kategori: "Donasi / Sumbangan",
-        jenis: "masuk",
-        nominal: 500000,
-        bukti: "Transfer Bank"
-      },
-      {
-        id: "TRX-05",
-        tanggal: "2026-11-08",
-        bulan: "2026-11",
-        keterangan: "Iuran Warga Periode November (Blok R, S & Al-Hikmah)",
-        kategori: "Iuran Warga",
-        jenis: "masuk",
-        nominal: 1800000,
-        bukti: "Kwitansi Kolektif"
-      },
-      {
-        id: "TRX-06",
-        tanggal: "2026-11-05",
-        bulan: "2026-11",
-        keterangan: "Perbaikan 3 Titik Lampu Jalan LED (Blok P & Q)",
-        kategori: "Perawatan Fasum",
-        jenis: "keluar",
-        nominal: 450000,
-        bukti: "Nota Toko Listrik"
-      },
-      {
-        id: "TRX-07",
-        tanggal: "2026-11-02",
-        bulan: "2026-11",
-        keterangan: "Konsumsi Rapat Pengurus RT Persiapan Kerja Bakti",
-        kategori: "Operasional",
-        jenis: "keluar",
-        nominal: 250000,
-        bukti: "Nota Snack"
-      },
-      {
-        id: "TRX-08",
-        tanggal: "2026-10-28",
-        bulan: "2026-10",
-        keterangan: "Iuran Warga Periode Oktober (Lengkap Seluruh Blok)",
-        kategori: "Iuran Warga",
-        jenis: "masuk",
-        nominal: 3600000,
-        bukti: "Kwitansi Lengkap"
-      },
-      {
-        id: "TRX-09",
-        tanggal: "2026-10-25",
-        bulan: "2026-10",
-        keterangan: "Normalisasi & Pembersihan Saluran Got Menjelang Musim Hujan",
-        kategori: "Kebersihan",
-        jenis: "keluar",
-        nominal: 850000,
-        bukti: "Tanda Terima Tukang"
-      },
-      {
-        id: "TRX-10",
-        tanggal: "2026-10-15",
-        bulan: "2026-10",
-        keterangan: "Honor Petugas Keamanan Bulan Oktober",
-        kategori: "Keamanan",
-        jenis: "keluar",
-        nominal: 1200000,
-        bukti: "Kwitansi Satpam"
-      }
-    ]
-  },
-
-  // 8. PAPAN PENGUMUMAN & AGENDA
+  // 7. PAPAN PENGUMUMAN & AGENDA
   pengumuman: [
     {
       id: "PG-01",

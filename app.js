@@ -1,13 +1,12 @@
 /**
  * ==============================================================================
- * APLIKASI UTAMA PORTAL DIGITAL RT 04 (app.js)
+ * APLIKASI UTAMA PORTAL WARTA PELAYANAN RT 04 (app.js)
  * ==============================================================================
- * Desain: Fresh, Modern & Humanis Civic (Nuansa Asri, Segar, Rapi & Transparan)
+ * Desain: Fresh, Modern & Humanis Civic (Nuansa Asri, Segar, Rapi & Terpadu)
  * Fitur:
  * 1. User Biasa (Warga): Akses langsung tanpa login (Read-Only).
  * 2. Admin Pengurus: Login dengan username & password (admin / adminrt04).
  * 3. Sistem CRUD Lengkap:
- *    - Transaksi Kas RT (Create, Read, Update, Delete)
  *    - Papan Pengumuman & Agenda (Create, Read, Update, Delete)
  *    - Data Pengurus RT (Update jabatan, koordinator, kontak, sub-bidang & perwakilan blok)
  * 4. LocalStorage Persistence: Perubahan admin langsung aktif di browser.
@@ -41,7 +40,6 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   let currentData = loadData();
-  let chartInstance = null;
 
   const saveData = (newData) => {
     currentData = newData;
@@ -143,15 +141,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // ----------------------------------------------------------------------------
   // HELPER UTILITIES
   // ----------------------------------------------------------------------------
-  const formatRupiah = (number) => {
-    return new Intl.NumberFormat('id-ID', {
-      style: 'currency',
-      currency: 'IDR',
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0
-    }).format(number);
-  };
-
   const getIndonesianDayName = (date = new Date()) => {
     const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
     return days[date.getDay()];
@@ -167,9 +156,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // 1. IDENTITAS & STATISTIK RESMI
   // ----------------------------------------------------------------------------
   const initIdentityAndHero = () => {
-    const { info, statistik } = currentData;
+    const { info, statistik, layananSurat } = currentData;
 
-    document.title = `Portal Resmi ${info.namaRT} / ${info.namaRW} Kelurahan ${info.kelurahan}`;
+    document.title = `Portal Warta & Pelayanan Warga ${info.namaRT} / ${info.namaRW} Kelurahan ${info.kelurahan}`;
 
     const topbarInfo = document.getElementById('topbar-info');
     if (topbarInfo) {
@@ -191,20 +180,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const heroPill = document.getElementById('hero-pill');
 
     if (heroTitle) {
-      heroTitle.innerHTML = `Portal Warta, Transparansi Kas & <span class="text-emerald-700">Pelayanan Warga ${info.namaRT}</span>`;
+      heroTitle.innerHTML = `Portal Warta & <span class="text-emerald-700">Pelayanan Warga ${info.namaRT}</span>`;
     }
     if (heroDesc) heroDesc.textContent = info.deskripsi;
-    if (heroPill) heroPill.textContent = `Portal Resmi Lingkungan ${info.namaRT} / ${info.namaRW}`;
+    if (heroPill) heroPill.textContent = `Portal Warta Pelayanan ${info.namaRT} / ${info.namaRW} • ${info.perumahan || 'Pondok Tirta Mandala'}`;
 
     const statKK = document.getElementById('stat-kk');
     const statWarga = document.getElementById('stat-warga');
     const statWargaSub = document.getElementById('stat-warga-sub');
+    const statSuratCount = document.getElementById('stat-surat-count');
     const statAgendaJudul = document.getElementById('stat-agenda-judul');
     const statAgendaTgl = document.getElementById('stat-agenda-tgl');
 
     if (statKK) statKK.textContent = statistik.totalKK;
     if (statWarga) statWarga.textContent = statistik.totalWarga;
     if (statWargaSub) statWargaSub.textContent = `${statistik.totalPria} Pria • ${statistik.totalWanita} Wanita`;
+    if (statSuratCount && layananSurat) statSuratCount.textContent = layananSurat.length;
     if (statAgendaJudul) statAgendaJudul.textContent = statistik.agendaTerdekat;
     if (statAgendaTgl) statAgendaTgl.textContent = `${statistik.agendaTanggal} (${statistik.agendaWaktu || 'Pagi'})`;
 
@@ -661,378 +652,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // ----------------------------------------------------------------------------
-  // 3. TRANSPARANSI BUKU KAS UMUM & CHART.JS
-  // ----------------------------------------------------------------------------
-  const initTransparansiKas = () => {
-    const { keuangan } = currentData;
-    const filterSelect = document.getElementById('kas-filter-bulan');
-    const searchInput = document.getElementById('kas-search-input');
-    const tableBody = document.getElementById('kas-table-body');
-    const emptyState = document.getElementById('kas-empty-state');
-    const countInfo = document.getElementById('kas-count-info');
-    const btnExport = document.getElementById('btn-export-csv');
-    const btnTambahKas = document.getElementById('btn-tambah-kas');
-    const toolbarBtnTambahKas = document.getElementById('toolbar-btn-tambah-kas');
-    const modalKasForm = document.getElementById('modal-kas-form');
-    const modalKasClose = document.getElementById('modal-kas-close');
-    const btnCancelKas = document.getElementById('btn-cancel-kas');
-    const formTrxKas = document.getElementById('form-trx-kas');
-
-    if (filterSelect) {
-      const prevVal = filterSelect.value;
-      const months = Array.from(new Set(keuangan.transaksi.map(t => t.bulan))).sort().reverse();
-      filterSelect.innerHTML = `<option value="all">Semua Periode</option>` +
-        months.map(m => {
-          const [year, month] = m.split('-');
-          const monthName = new Date(year, parseInt(month) - 1, 1).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
-          return `<option value="${m}">${monthName}</option>`;
-        }).join('');
-      
-      if (prevVal && (months.includes(prevVal) || prevVal === 'all')) {
-        filterSelect.value = prevVal;
-      } else if (months.length > 0) {
-        filterSelect.value = months[0];
-      }
-    }
-
-    const renderKas = () => {
-      const isAuth = isAdminLoggedIn();
-      const selectedMonth = filterSelect ? filterSelect.value : 'all';
-      const searchQuery = (searchInput ? searchInput.value : '').toLowerCase().trim();
-
-      const filtered = keuangan.transaksi.filter(trx => {
-        const matchMonth = (selectedMonth === 'all') || (trx.bulan === selectedMonth);
-        const matchSearch = trx.keterangan.toLowerCase().includes(searchQuery) ||
-                            trx.kategori.toLowerCase().includes(searchQuery) ||
-                            trx.id.toLowerCase().includes(searchQuery);
-        return matchMonth && matchSearch;
-      });
-
-      const periodTransactions = keuangan.transaksi.filter(trx => {
-        return (selectedMonth === 'all') || (trx.bulan === selectedMonth);
-      });
-
-      const totalMasuk = periodTransactions
-        .filter(t => t.jenis === 'masuk')
-        .reduce((sum, t) => sum + t.nominal, 0);
-
-      const totalKeluar = periodTransactions
-        .filter(t => t.jenis === 'keluar')
-        .reduce((sum, t) => sum + t.nominal, 0);
-
-      const allMasuk = keuangan.transaksi
-        .filter(t => t.jenis === 'masuk')
-        .reduce((sum, t) => sum + t.nominal, 0);
-
-      const allKeluar = keuangan.transaksi
-        .filter(t => t.jenis === 'keluar')
-        .reduce((sum, t) => sum + t.nominal, 0);
-
-      const totalSaldoAkumulasi = (keuangan.saldoAwalTahun || 0) + allMasuk - allKeluar;
-
-      const sumMasukEl = document.getElementById('kas-sum-masuk');
-      const sumKeluarEl = document.getElementById('kas-sum-keluar');
-      const sumSaldoEl = document.getElementById('kas-sum-saldo');
-      const heroSaldoEl = document.getElementById('stat-saldo');
-
-      if (sumMasukEl) sumMasukEl.textContent = formatRupiah(totalMasuk);
-      if (sumKeluarEl) sumKeluarEl.textContent = formatRupiah(totalKeluar);
-      if (sumSaldoEl) sumSaldoEl.textContent = formatRupiah(totalSaldoAkumulasi);
-      if (heroSaldoEl) heroSaldoEl.textContent = formatRupiah(totalSaldoAkumulasi);
-
-      if (filtered.length === 0) {
-        if (tableBody) tableBody.innerHTML = '';
-        if (emptyState) emptyState.classList.remove('hidden');
-        if (countInfo) countInfo.textContent = '0 transaksi ditemukan';
-      } else {
-        if (emptyState) emptyState.classList.add('hidden');
-        if (tableBody) {
-          tableBody.innerHTML = filtered.map(t => {
-            const isMasuk = t.jenis === 'masuk';
-            const nominalColor = isMasuk ? 'text-emerald-700 font-extrabold' : 'text-rose-600 font-extrabold';
-            const nominalPrefix = isMasuk ? '+' : '-';
-
-            return `
-              <tr class="hover:bg-emerald-50/30 transition-colors">
-                <td class="py-2.5 px-3 text-slate-500 whitespace-nowrap font-mono text-[11px]">${t.tanggal}</td>
-                <td class="py-2.5 px-3">
-                  <div class="font-bold text-slate-900">${t.keterangan}</div>
-                  <span class="text-[10px] text-slate-500 sm:hidden block">${t.kategori}</span>
-                </td>
-                <td class="py-2.5 px-3 hidden sm:table-cell text-slate-600">
-                  <span class="inline-block px-2.5 py-1 rounded-full text-[10px] bg-slate-100 text-slate-700 font-semibold">
-                    ${t.kategori}
-                  </span>
-                </td>
-                <td class="py-2.5 px-3 text-right whitespace-nowrap font-mono ${nominalColor}">
-                  ${nominalPrefix} ${formatRupiah(t.nominal)}
-                </td>
-                <td class="py-2.5 px-3 text-center whitespace-nowrap">
-                  <span class="text-[10px] ${isMasuk ? 'text-emerald-800 bg-emerald-50 border border-emerald-200' : 'text-slate-600 bg-slate-100'} px-2.5 py-1 rounded-full font-medium">
-                    ${t.bukti || (isMasuk ? 'Kwitansi' : 'Nota')}
-                  </span>
-                </td>
-                ${isAuth ? `
-                  <td class="py-2.5 px-2 text-center whitespace-nowrap">
-                    <div class="flex items-center justify-center gap-1">
-                      <button type="button" data-edit-kas="${t.id}" class="p-1 rounded-lg hover:bg-slate-200 text-slate-700" title="Edit">
-                        <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
-                      </button>
-                      <button type="button" data-delete-kas="${t.id}" class="p-1 rounded-lg hover:bg-rose-100 text-rose-700" title="Hapus">
-                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                      </button>
-                    </div>
-                  </td>
-                ` : ''}
-              </tr>
-            `;
-          }).join('');
-        }
-        if (countInfo) countInfo.textContent = `Menampilkan ${filtered.length} transaksi`;
-      }
-
-      if (isAuth && tableBody) {
-        tableBody.querySelectorAll('[data-edit-kas]').forEach(btn => {
-          btn.onclick = (e) => {
-            e.stopPropagation();
-            openKasModal(btn.getAttribute('data-edit-kas'));
-          };
-        });
-
-        tableBody.querySelectorAll('[data-delete-kas]').forEach(btn => {
-          btn.onclick = (e) => {
-            e.stopPropagation();
-            deleteKasTrx(btn.getAttribute('data-delete-kas'));
-          };
-        });
-      }
-
-      refreshIcons();
-    };
-
-    const openKasModal = (trxId = null) => {
-      if (!modalKasForm) return;
-      const modalTitle = document.getElementById('modal-kas-title');
-      const editIdInput = document.getElementById('kas-edit-id');
-      const tglInput = document.getElementById('kas-input-tgl');
-      const katInput = document.getElementById('kas-input-kategori');
-      const nominalInput = document.getElementById('kas-input-nominal');
-      const ketInput = document.getElementById('kas-input-ket');
-      const buktiInput = document.getElementById('kas-input-bukti');
-      const jenisRadios = document.querySelectorAll('input[name="kas-jenis"]');
-
-      if (trxId) {
-        const trx = currentData.keuangan.transaksi.find(t => t.id === trxId);
-        if (!trx) return;
-        modalTitle.textContent = 'Edit Transaksi Kas';
-        editIdInput.value = trx.id;
-        tglInput.value = trx.tanggal;
-        katInput.value = trx.kategori;
-        nominalInput.value = trx.nominal;
-        ketInput.value = trx.keterangan;
-        buktiInput.value = trx.bukti || '';
-        jenisRadios.forEach(r => {
-          r.checked = (r.value === trx.jenis);
-        });
-      } else {
-        modalTitle.textContent = 'Catat Transaksi Kas';
-        editIdInput.value = '';
-        tglInput.value = new Date().toISOString().split('T')[0];
-        katInput.value = 'Iuran Warga';
-        nominalInput.value = '';
-        ketInput.value = '';
-        buktiInput.value = 'Kwitansi';
-        jenisRadios[0].checked = true;
-      }
-
-      modalKasForm.classList.add('active');
-      document.body.style.overflow = 'hidden';
-      refreshIcons();
-    };
-
-    const closeKasModal = () => {
-      if (!modalKasForm) return;
-      modalKasForm.classList.remove('active');
-      document.body.style.overflow = '';
-    };
-
-    const deleteKasTrx = (trxId) => {
-      const trx = currentData.keuangan.transaksi.find(t => t.id === trxId);
-      if (!trx) return;
-      if (confirm(`Hapus transaksi "${trx.keterangan}" (${formatRupiah(trx.nominal)})?`)) {
-        currentData.keuangan.transaksi = currentData.keuangan.transaksi.filter(t => t.id !== trxId);
-        saveData(currentData);
-        showToast("Transaksi kas dihapus.", "danger");
-      }
-    };
-
-    if (formTrxKas) {
-      formTrxKas.onsubmit = (e) => {
-        e.preventDefault();
-        const editId = document.getElementById('kas-edit-id').value;
-        const tanggal = document.getElementById('kas-input-tgl').value;
-        const kategori = document.getElementById('kas-input-kategori').value;
-        const nominal = parseInt(document.getElementById('kas-input-nominal').value, 10);
-        const keterangan = document.getElementById('kas-input-ket').value.trim();
-        const bukti = document.getElementById('kas-input-bukti').value.trim();
-        const jenis = document.querySelector('input[name="kas-jenis"]:checked').value;
-        const bulan = tanggal.substring(0, 7);
-
-        if (!tanggal || isNaN(nominal) || nominal <= 0 || !keterangan) {
-          alert("Mohon isi seluruh data transaksi dengan lengkap.");
-          return;
-        }
-
-        if (editId) {
-          const index = currentData.keuangan.transaksi.findIndex(t => t.id === editId);
-          if (index !== -1) {
-            currentData.keuangan.transaksi[index] = {
-              id: editId,
-              tanggal,
-              bulan,
-              keterangan,
-              kategori,
-              jenis,
-              nominal,
-              bukti
-            };
-            showToast("Transaksi berhasil diperbarui.");
-          }
-        } else {
-          const newId = `TRX-${Date.now().toString().slice(-4)}`;
-          currentData.keuangan.transaksi.unshift({
-            id: newId,
-            tanggal,
-            bulan,
-            keterangan,
-            kategori,
-            jenis,
-            nominal,
-            bukti
-          });
-          showToast("Transaksi baru berhasil dicatat.");
-        }
-
-        closeKasModal();
-        saveData(currentData);
-      };
-    }
-
-    if (btnTambahKas) btnTambahKas.onclick = () => openKasModal();
-    if (toolbarBtnTambahKas) toolbarBtnTambahKas.onclick = () => openKasModal();
-    if (modalKasClose) modalKasClose.onclick = closeKasModal;
-    if (btnCancelKas) btnCancelKas.onclick = closeKasModal;
-
-    if (filterSelect) filterSelect.onchange = renderKas;
-    if (searchInput) searchInput.oninput = renderKas;
-
-    if (btnExport) {
-      btnExport.onclick = () => {
-        const rows = [
-          ['ID Transaksi', 'Tanggal', 'Bulan', 'Keterangan', 'Kategori', 'Jenis', 'Nominal (Rp)', 'Bukti']
-        ];
-        currentData.keuangan.transaksi.forEach(t => {
-          rows.push([
-            t.id,
-            t.tanggal,
-            t.bulan,
-            `"${t.keterangan.replace(/"/g, '""')}"`,
-            `"${t.kategori}"`,
-            t.jenis,
-            t.nominal,
-            `"${t.bukti || ''}"`
-          ]);
-        });
-
-        const csvContent = 'data:text/csv;charset=utf-8,' + rows.map(e => e.join(',')).join('\n');
-        const encodedUri = encodeURI(csvContent);
-        const link = document.createElement('a');
-        link.setAttribute('href', encodedUri);
-        link.setAttribute('download', `buku-kas-rt04-${currentData.info.namaRT.replace(/\s+/g, '')}.csv`);
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-      };
-    }
-
-    // Chart.js - Subdued & Grounded Theme
-    const initChart = () => {
-      const ctx = document.getElementById('kasChart');
-      if (!ctx || !window.Chart) return;
-
-      const chartData = currentData.keuangan.grafikBulanan || {
-        labels: ["Juni", "Juli", "Agustus", "September", "Oktober", "November"],
-        pemasukan: [3200000, 3450000, 4800000, 3300000, 3600000, 4150000],
-        pengeluaran: [2100000, 2400000, 3950000, 2200000, 2550000, 2180000]
-      };
-
-      if (chartInstance) {
-        chartInstance.destroy();
-      }
-
-      chartInstance = new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels: chartData.labels,
-          datasets: [
-            {
-              label: 'Penerimaan',
-              data: chartData.pemasukan,
-              backgroundColor: '#059669', /* Vibrant Emerald Green */
-              hoverBackgroundColor: '#047857',
-              borderRadius: 6,
-              barPercentage: 0.65,
-              categoryPercentage: 0.6
-            },
-            {
-              label: 'Pengeluaran',
-              data: chartData.pengeluaran,
-              backgroundColor: '#f43f5e', /* Vibrant Rose / Coral */
-              hoverBackgroundColor: '#e11d48',
-              borderRadius: 6,
-              barPercentage: 0.65,
-              categoryPercentage: 0.6
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              callbacks: {
-                label: function(context) {
-                  return ` ${context.dataset.label}: ${formatRupiah(context.parsed.y)}`;
-                }
-              }
-            }
-          },
-          scales: {
-            x: {
-              grid: { display: false },
-              ticks: { font: { family: "'Outfit', sans-serif", size: 11 } }
-            },
-            y: {
-              grid: { color: '#f1f5f9' },
-              ticks: {
-                callback: function(val) {
-                  return 'Rp ' + (val / 1000000).toFixed(1) + ' jt';
-                },
-                font: { family: "'JetBrains Mono', monospace", size: 10 }
-              }
-            }
-          }
-        }
-      });
-    };
-
-    renderKas();
-    initChart();
-  };
-
-  // ----------------------------------------------------------------------------
-  // 4. PAPAN PENGUMUMAN (EDITORIAL STYLE)
+  // 3. PAPAN PENGUMUMAN (EDITORIAL STYLE)
   // ----------------------------------------------------------------------------
   const initPengumuman = () => {
     const { pengumuman, info } = currentData;
@@ -1638,7 +1258,6 @@ window.RT_DATA = ${JSON.stringify(currentData, null, 2)};
   const renderAll = () => {
     initIdentityAndHero();
     initProfilAndPengurus();
-    initTransparansiKas();
     initPengumuman();
     initKontakDarurat();
     initLayananAndForm();
